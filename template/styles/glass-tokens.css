@@ -4,16 +4,29 @@
   --glass-ink: #171923;
   --glass-muted: #697386;
   --glass-surface: rgb(255 255 255 / 62%);
-  --glass-surface-strong: rgb(255 255 255 / 78%);
+  --glass-surface-strong: rgb(255 255 255 / 92%);
   --glass-border: rgb(255 255 255 / 72%);
+  --glass-highlight: rgb(255 255 255 / 88%);
   --glass-shadow: 0 12px 40px rgb(31 41 55 / 9%);
+  --glass-shadow-soft: 0 5px 20px rgb(31 41 55 / 7%);
+  --glass-shadow-floating: 0 16px 44px rgb(31 41 55 / 13%);
   --glass-blur: 22px;
   --glass-radius-sm: 12px;
   --glass-radius-md: 18px;
   --glass-radius-lg: 24px;
+  --glass-radius-xl: 28px;
   --glass-accent: #246bfe;
   --glass-accent-ink: #fff;
+  --glass-banner-shade: linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 8%) 78%);
+  --glass-banner-ink: #fff;
+  --glass-banner-button-bg: rgb(255 255 255 / 90%);
+  --glass-banner-button-ink: #171923;
+  --glass-banner-dot: rgb(255 255 255 / 55%);
+  --glass-banner-dot-active: #fff;
+  --glass-skeleton-highlight: rgb(255 255 255 / 82%);
   --glass-nav-height: 56px;
+  --glass-control-height: 36px;
+  --glass-section-gap: 14px;
 }
 
 .dark {
@@ -22,11 +35,21 @@
   --glass-ink: #f4f6fb;
   --glass-muted: #9aa4b5;
   --glass-surface: rgb(25 31 43 / 66%);
-  --glass-surface-strong: rgb(29 36 50 / 84%);
+  --glass-surface-strong: rgb(29 36 50 / 94%);
   --glass-border: rgb(255 255 255 / 12%);
+  --glass-highlight: rgb(255 255 255 / 18%);
   --glass-shadow: 0 14px 44px rgb(0 0 0 / 28%);
+  --glass-shadow-soft: 0 5px 20px rgb(0 0 0 / 22%);
+  --glass-shadow-floating: 0 16px 44px rgb(0 0 0 / 38%);
   --glass-accent: #78a7ff;
   --glass-accent-ink: #071329;
+  --glass-banner-shade: linear-gradient(90deg, rgb(0 0 0 / 66%), rgb(0 0 0 / 12%) 78%);
+  --glass-banner-ink: #fff;
+  --glass-banner-button-bg: rgb(255 255 255 / 90%);
+  --glass-banner-button-ink: #171923;
+  --glass-banner-dot: rgb(255 255 255 / 55%);
+  --glass-banner-dot-active: #fff;
+  --glass-skeleton-highlight: rgb(255 255 255 / 12%);
 }
 
 @media (min-width: 768px) {
@@ -34,6 +57,7 @@
 }
 
 .glass-page {
+  min-height: 100%;
   color: var(--glass-ink);
   background: var(--glass-page);
 }
@@ -47,9 +71,7 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-surface {
-    background: var(--glass-surface-strong);
-  }
+  .glass-surface { background: var(--glass-surface-strong); }
 }
 
 @media (prefers-reduced-motion: reduce) {
