@@ -74,16 +74,9 @@ const purchaseLabel = computed(() => product.value ? getPurchaseTypeLabel(produc
 const guideFacts = computed(() => {
   if (!product.value) return []
   const facts = [
-    { label: t('productDetail.fulfillmentType'), value: fulfillmentLabel.value },
-    { label: t('productDetail.purchaseType'), value: purchaseLabel.value },
-    { label: t('productDetail.stock'), value: productStockLabel.value },
+    { label: t('productDetail.fulfillmentLabel'), value: fulfillmentLabel.value },
+    { label: t('products.stockStatus'), value: productStockLabel.value },
   ]
-  if (Number(product.value.min_purchase_quantity) > 1) {
-    facts.push({ label: t('productDetail.minQuantity'), value: String(product.value.min_purchase_quantity) })
-  }
-  if (Number(product.value.max_purchase_quantity) > 0) {
-    facts.push({ label: t('productDetail.maxQuantity'), value: String(product.value.max_purchase_quantity) })
-  }
   return facts
 })
 
@@ -277,19 +270,21 @@ const onImageError = () => { imageFailed.value = true }
               {{ t('productDetail.details') }}
             </button>
             <button type="button" role="tab" class="detail-tab" :class="{ 'detail-tab--active': activeTab === 'guide' }" :aria-selected="activeTab === 'guide'" @click="activeTab = 'guide'">
-              {{ t('productDetail.purchaseGuide') }}
+              {{ t('productDetail.fulfillmentLabel') }}
             </button>
           </div>
 
           <div v-if="activeTab === 'details'" role="tabpanel" class="rich-content" v-html="processHtmlForDisplay(getLocalizedText(product.content))"></div>
           <div v-else role="tabpanel" class="guide-content">
-            <p class="mb-4 text-sm leading-relaxed text-[var(--glass-muted)]">{{ t('productDetail.purchaseGuideHint') }}</p>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--glass-muted)]">{{ product.fulfillment_type === 'auto' ? t('productDetail.deliveryReassurance') : t('productDetail.deliveryReassuranceManual') }}</p>
+            <div class="mb-4 flex flex-wrap gap-2">
+              <span class="meta-chip">{{ purchaseLabel }}</span>
+            </div>
             <dl class="guide-facts">
               <div v-for="fact in guideFacts" :key="fact.label" class="guide-fact">
                 <dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd>
               </div>
             </dl>
-            <p v-if="!guideFacts.length" class="text-sm text-[var(--glass-muted)]">{{ t('productDetail.purchaseGuideEmpty') }}</p>
           </div>
         </GlassCard>
 
