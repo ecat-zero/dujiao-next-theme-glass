@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { getFirstImageUrl, getImageUrl } from '../../utils/image'
 import { useLocalized, useProductLabels } from '../../composables/useProduct'
 
 const props = defineProps<{ product: any }>()
+const { t } = useI18n()
 const emit = defineEmits<{ open: [slug: string] }>()
 
 const { getLocalizedText, siteCurrency, formatPrice } = useLocalized()
@@ -74,8 +76,8 @@ const open = () => {
           <span class="glass-product__amount">{{ displayPrice }}</span>
           <span v-if="siteCurrency" class="glass-product__currency">{{ siteCurrency }}</span>
         </div>
-        <button type="button" class="glass-product__action" @click.stop="open">
-          {{ $t('common.viewDetails') }}
+        <button type="button" class="glass-product__action" :disabled="soldOut" @click.stop="open">
+          {{ t('common.viewDetails') }}
         </button>
       </div>
     </div>
@@ -165,6 +167,7 @@ const open = () => {
   font-weight: 650;
   cursor: pointer;
 }
+.glass-product__action:disabled { opacity: .45; cursor: not-allowed; }
 .glass-product.is-sold-out .glass-product__stock { opacity: .85; }
 @media (hover: hover) {
   .glass-product:hover { transform: translateY(-2px); box-shadow: var(--glass-shadow); }
