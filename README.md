@@ -16,7 +16,7 @@ The upstream template registry supports `classic`, `vault`, and `atelier`. The H
 - `template/components/GlassCard.vue` — reusable glass surface.
 - `template/components/GlassNavbar.vue` — compact sticky navigation with guest order lookup and a floating overflow menu.
 - `template/components/GlassProductCard.vue` — equal-height product card with stock badge, localized price, and product-detail action.
-- `template/pages/Home.vue` — four-section Home page: Banner, announcement bar, category filter, and product grid.
+- `template/pages/Home.vue` — four-section Home page: Banner, announcement bar, category filter, and product grid.\n- `template/pages/ProductDetail.vue` — responsive glass product detail, image gallery, SKU/quantity selection, live upstream pricing, cart/checkout actions, and tabbed detail/fulfillment information.
 
 ## Install into Dujiao-Next
 
@@ -28,11 +28,11 @@ Copy the files to these upstream locations:
 | `template/components/GlassCard.vue` | `frontend/user/src/components/GlassCard.vue` |
 | `template/components/GlassNavbar.vue` | `frontend/user/src/components/GlassNavbar.vue` |
 | `template/components/GlassProductCard.vue` | `frontend/user/src/components/GlassProductCard.vue` |
-| `template/pages/Home.vue` | `frontend/user/src/templates/atelier/Home.vue` |
+| `template/pages/Home.vue` | `frontend/user/src/templates/atelier/Home.vue` |\n| `template/pages/ProductDetail.vue` | `frontend/user/src/templates/atelier/ProductDetail.vue` |
 
 Then select the existing `atelier` storefront template in the site configuration (the upstream registry reads `storefront_template`). Pages without an Atelier override continue to fall back to their upstream Classic view.
 
-The Home template imports the upstream API/store/composable utilities and the existing `AnnouncementModal.vue`. It is deliberately written for the destination path shown above so those relative imports resolve after copying.
+The Home template imports the upstream API/store/composable utilities and the existing `AnnouncementModal.vue`. The ProductDetail template reuses the upstream `useProductDetail` composable, `resolveDetailPrice`, HTML display processor, and the shared `GlassCard.vue`; both files are deliberately written for the destination paths shown above so their relative imports resolve after copying.
 
 ## Verified upstream data contracts used by Home
 
@@ -42,7 +42,7 @@ The Home template imports the upstream API/store/composable utilities and the ex
 - **Products:** `productAPI.list({ page, page_size, category_id? })`; card fields `id`, `slug`, `title`, `images`, `price_amount`, `stock_status`, `is_sold_out`, and `category.icon`.
 - **Price and stock:** the existing `useProduct()` helpers provide localized text, currency formatting, promotion/member pricing, and the upstream sold-out rule. The card action navigates to the verified `/products/:slug` detail route; it does not introduce a second purchase flow.
 
-No banner or announcement data results in the corresponding section being hidden after loading. The product list starts with 24 items and uses the upstream category filter parameter.
+No banner or announcement data results in the corresponding section being hidden after loading. The product list starts with 24 items and uses the upstream category filter parameter.\n\n## Verified upstream data contracts used by ProductDetail\n\n- **Route and loading:** `/products/:slug` (`name: product-detail`); `productAPI.detail(route.params.slug)` returns the public product in `response.data.data`.\n- **Gallery:** `images` (array, or the upstream `{ images: [...] }` shape) is normalized by the composable through `getImageUrl`. The view provides a fixed 4:3 image frame and thumbnail selection.\n- **SKU:** `skus[]` filtered by `is_active`; selection uses `id`, display uses `sku_code` and `spec_values`, and SKU price uses `price_amount`. Unavailable choices are disabled using the upstream `resolveSkuAvailableStock` / `isSkuPurchasable` logic.\n- **Price and stock:** the existing `useProductDetail` and `resolveDetailPrice` preserve upstream wholesale → promotion → member → base price precedence, quantity limits, fulfillment-aware stock calculation, login requirements, and stock warnings.\n- **Cart and checkout:** add-to-cart uses the upstream `useCartStore.addItem` payload builder and validation; Buy Now uses `useBuyNowStore.setItem` and routes to `/checkout?mode=buynow`. Login-required purchases route to `/auth/login?redirect=...`.\n- **Content:** `product.content` is rendered through `processHtmlForDisplay`. The second tab deliberately uses verified fulfillment/purchase/stock fields and existing delivery reassurance translations; it does not assume separate `usage_guide` or `after_sales` API fields that the public product contract does not expose.
 
 ## Design behavior
 
@@ -53,8 +53,8 @@ No banner or announcement data results in the corresponding section being hidden
 - Product grid uses 2 / 3 / 4 columns at mobile / tablet / desktop widths, with fixed 4:3 covers and two-line titles.
 - Light/dark appearance follows the root `.dark` class.
 - Surface color, border, highlight, radius, shadow, and blur are sourced from `glass-tokens.css`; unsupported `backdrop-filter` falls back to an opaque surface.
-- Autoplay and decorative transitions respect `prefers-reduced-motion`.
+- Autoplay and decorative transitions respect `prefers-reduced-motion`.\n- Product detail uses the shared GlassCard and tokenized surfaces, a fixed 4:3 gallery, 36px SKU/quantity controls, disabled unavailable SKUs, and readable Light/Dark rich-text styling with a non-backdrop-filter fallback.
 
 ## Validation status
 
-The Home implementation was authored against the upstream source files and signatures listed above. This standalone theme repository does not contain the upstream frontend's package manifest or dependencies, so a full Vite/TypeScript build must be run after copying the files into the target Dujiao-Next checkout.
+The Home and ProductDetail implementations were authored against the upstream source files and signatures listed above. This standalone theme repository does not contain the upstream frontend's package manifest or dependencies, so a full Vite/TypeScript build must be run after copying the files into the target Dujiao-Next checkout.
