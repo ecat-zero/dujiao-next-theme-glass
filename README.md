@@ -18,6 +18,9 @@ The upstream template registry supports `classic`, `vault`, and `atelier`. The H
 - `template/components/GlassProductCard.vue` — equal-height product card with stock badge, localized price, and product-detail action.
 - `template/pages/Home.vue` — four-section Home page: Banner, announcement bar, category filter, and product grid.
 - `template/pages/ProductDetail.vue` — responsive glass product detail, image gallery, SKU/quantity selection, live upstream pricing, cart/checkout actions, and tabbed detail/fulfillment information.
+- `template/pages/Checkout.vue` — responsive glass checkout with guest/member validation, manual-delivery fields, coupon preview, wallet balance, payment-channel constraints, and upstream create-and-pay flow.
+- `template/pages/OrderDetail.vue` — authenticated order status, payment/cancel actions, order summary, fulfillment credentials, copy/download feedback, refund and time details.
+- `template/pages/GuestOrderDetail.vue` — guest order authorization, guest payment continuation, order summary, and the same protected fulfillment display/copy/download flow.
 
 ## Install into Dujiao-Next
 
@@ -31,10 +34,13 @@ Copy the files to these upstream locations:
 | `template/components/GlassProductCard.vue` | `frontend/user/src/components/GlassProductCard.vue` |
 | `template/pages/Home.vue` | `frontend/user/src/templates/atelier/Home.vue` |
 | `template/pages/ProductDetail.vue` | `frontend/user/src/templates/atelier/ProductDetail.vue` |
+| `template/pages/Checkout.vue` | `frontend/user/src/templates/atelier/Checkout.vue` |
+| `template/pages/OrderDetail.vue` | `frontend/user/src/templates/atelier/OrderDetail.vue` |
+| `template/pages/GuestOrderDetail.vue` | `frontend/user/src/templates/atelier/GuestOrderDetail.vue` |
 
 Then select the existing `atelier` storefront template in the site configuration (the upstream registry reads `storefront_template`). Pages without an Atelier override continue to fall back to their upstream Classic view.
 
-The Home template imports the upstream API/store/composable utilities and the existing `AnnouncementModal.vue`. The ProductDetail template reuses the upstream `useProductDetail` composable, `resolveDetailPrice`, HTML display processor, and the shared `GlassCard.vue`; both files are deliberately written for the destination paths shown above so their relative imports resolve after copying.
+The Home template imports the upstream API/store/composable utilities and the existing `AnnouncementModal.vue`. ProductDetail reuses `useProductDetail`, `resolveDetailPrice`, the HTML display processor, and `GlassCard.vue`. Checkout reuses the upstream `useCheckout` composable, captcha/manual-form components, and checkout-step component. Both order-detail variants reuse `useOrderDetail` / `useGuestOrderDetail`, `useOrderDisplayHelpers`, and the upstream `AtelierOrderBody.vue` for status, fulfillment parsing, card-code display, copying, download, refund, and instruction behavior. All page files are authored for the destination paths above.
 
 ## Verified upstream data contracts used by Home
 
@@ -55,6 +61,16 @@ No banner or announcement data results in the corresponding section being hidden
 - **Cart and checkout:** add-to-cart uses the upstream `useCartStore.addItem` payload builder and validation; Buy Now uses `useBuyNowStore.setItem` and routes to `/checkout?mode=buynow`. Login-required purchases route to `/auth/login?redirect=...`.
 - **Content:** `product.content` is rendered through `processHtmlForDisplay`. The second tab deliberately uses verified fulfillment and purchase fields plus existing delivery reassurance translations; stock status remains visible in the purchase badges; it does not assume separate `usage_guide` or `after_sales` API fields that the public product contract does not expose.
 
+## Verified upstream checkout and order contracts
+
+- **Checkout route:** `/checkout` with `?mode=buynow` supported by `useCheckout`; source items are read from `useCartStore` or `useBuyNowStore`.
+- **Guest validation:** the composable validates `guestEmail`, `guestPassword`, email format, configured image/Turnstile captcha, and manual-delivery form fields. Guest order authorization is saved with the upstream `saveGuestOrderAuth` helper.
+- **Coupon and totals:** `coupon_code` is passed to `guestOrderAPI.preview` or `userOrderAPI.preview`; the composable debounces preview refresh and surfaces coupon/promotion/wholesale/member discount rows from the preview response. The view does not call an invented coupon endpoint.
+- **Payment methods:** guest channels use `appStore.config.payment_channels`; authenticated channels are fetched by `userOrderAPI.getPaymentChannels({ amount, items })`. Wallet-only mode, balance usage, amount bounds, fees, item channel intersection, and default channel selection remain in `useCheckout`.
+- **Create and pay:** `userOrderAPI.createAndPay` / `guestOrderAPI.createAndPay` receive the composable-built payload (`items`, `coupon_code`, `manual_form_data`, `channel_id`, `use_balance`, plus guest email/password/captcha when applicable). The composable redirects to the existing `/pay?order_no=...` or `/pay?guest=1&order_no=...` payment state machine.
+- **Order routes:** authenticated `/orders/:order_no` and guest `/guest/orders/:order_no`; both read the exact `order_no` route parameter. Guest detail requires the saved or entered email and `order_password` through `guestOrderAPI.detail` authorization.
+- **Order status and fulfillment:** `useOrderDetail` / `useGuestOrderDetail` preserve upstream status labels, pending-payment continuation (`/pay`), authenticated cancellation, fulfillment download, and `useOrderDisplayHelpers` parsing of `fulfillment.delivery_data` / `logistics`, `entries`, `payload`, `payload_line_count`, and item instruction snapshots. Copy behavior uses the upstream clipboard helper and existing delivered-status gating.
+
 ## Design behavior
 
 - Exactly four Home content sections, in order: Banner, announcement, category filter, product grid.
@@ -69,4 +85,4 @@ No banner or announcement data results in the corresponding section being hidden
 
 ## Validation status
 
-The Home and ProductDetail implementations were authored against the upstream source files and signatures listed above. This standalone theme repository does not contain the upstream frontend's package manifest or dependencies, so a full Vite/TypeScript build must be run after copying the files into the target Dujiao-Next checkout.
+The Home, ProductDetail, Checkout, and order-detail implementations were authored against the upstream source files and signatures listed above. This standalone theme repository does not contain the upstream frontend's package manifest or dependencies, so a full Vite/TypeScript build must be run after copying the files into the target Dujiao-Next checkout.
