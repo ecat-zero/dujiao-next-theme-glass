@@ -4,43 +4,57 @@ Apple-inspired translucent glass theme template for the **Dujiao-Next customer s
 
 This repository is an integration template, not a fork of Dujiao-Next. It keeps storefront business logic, API clients, checkout/payment flows, and order state machines untouched.
 
-## Compatibility
+## Upstream compatibility
 
-The upstream storefront currently uses Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, and vue-i18n. Its template system lives under `frontend/user/src/templates/<name>/`, with shared components under `frontend/user/src/components/` and global styles under `frontend/user/src/`.
+The template is based on the upstream customer frontend's Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, and vue-i18n stack.
 
-## Contents
+The upstream template registry supports `classic`, `vault`, and `atelier`. The Home page below is intended for the existing `atelier` slot; no upstream registry or business code needs to be changed.
 
-- `template/styles/glass-tokens.css` — light/dark design tokens, safe blur fallbacks, reduced-motion support.
+## Repository contents
+
+- `template/styles/glass-tokens.css` — shared light/dark palette, radii, shadows, blur, border highlights, and reduced-motion rules.
 - `template/components/GlassCard.vue` — reusable glass surface.
-- `template/components/GlassNavbar.vue` — compact sticky navbar with order lookup and a floating overflow menu.
+- `template/components/GlassNavbar.vue` — compact sticky navigation with guest order lookup and a floating overflow menu.
+- `template/components/GlassProductCard.vue` — equal-height product card with stock badge, localized price, and product-detail action.
+- `template/pages/Home.vue` — four-section Home page: Banner, announcement bar, category filter, and product grid.
 
-## Integration
+## Install into Dujiao-Next
 
-1. Copy the CSS into the storefront style layer and import it from the existing application entry/style entry.
-2. Copy the components into the storefront component directory (or the relevant template directory).
-3. Use `GlassNavbar` with the existing app config values and Vue Router paths. It deliberately receives brand data and menu items as props; it does not assume store names, API fields, or auth method signatures.
-4. Keep existing route guards, auth/logout handlers, cart logic, and locale switching in the parent. Pass those existing actions through the component's slots or menu items.
+Copy the files to these upstream locations:
 
-Example:
+| This repository | Dujiao-Next customer frontend |
+| --- | --- |
+| `template/styles/glass-tokens.css` | Add to the customer frontend's global style layer and import it from the existing style entry |
+| `template/components/GlassCard.vue` | `frontend/user/src/components/GlassCard.vue` |
+| `template/components/GlassNavbar.vue` | `frontend/user/src/components/GlassNavbar.vue` |
+| `template/components/GlassProductCard.vue` | `frontend/user/src/components/GlassProductCard.vue` |
+| `template/pages/Home.vue` | `frontend/user/src/templates/atelier/Home.vue` |
 
-```vue
-<GlassNavbar
-  :brand-name="siteName"
-  :brand-icon="siteIconHref"
-  :menu-items="menuItems"
-/>
-```
+Then select the existing `atelier` storefront template in the site configuration (the upstream registry reads `storefront_template`). Pages without an Atelier override continue to fall back to their upstream Classic view.
 
-The known guest order lookup route is `/guest/orders`. Other route names and auth/store APIs should be wired from the target Dujiao-Next checkout version rather than guessed here.
+The Home template imports the upstream API/store/composable utilities and the existing `AnnouncementModal.vue`. It is deliberately written for the destination path shown above so those relative imports resolve after copying.
 
-## Design notes
+## Verified upstream data contracts used by Home
 
-- Navbar height: 56px on mobile, 64px from the desktop breakpoint.
-- Primary action height: 36px.
-- Sticky top navigation with progressive enhancement for `backdrop-filter`.
-- Honors `prefers-reduced-motion`.
-- Uses the root `.dark` class for dark mode, matching the upstream theme utility convention.
+- **Banner:** `bannerAPI.list({ position: 'home_hero', limit: 5 })`; localized `title`/`subtitle`; image fields `image` and `mobile_image`; link fields `link_type`, `link_value`, `open_in_new_tab`.
+- **Announcement:** `appStore.config.announcement`, with `type`, localized `title` and `content`, and `version`. The existing upstream `AnnouncementModal` is reused for the expanded detail.
+- **Categories:** `categoryAPI.list()`; category fields `id`, `name`, `icon`, and `parent_id`.
+- **Products:** `productAPI.list({ page, page_size, category_id? })`; card fields `id`, `slug`, `title`, `images`, `price_amount`, `stock_status`, `is_sold_out`, and `category.icon`.
+- **Price and stock:** the existing `useProduct()` helpers provide localized text, currency formatting, promotion/member pricing, and the upstream sold-out rule. The card action navigates to the verified `/products/:slug` detail route; it does not introduce a second purchase flow.
 
-## Status
+No banner or announcement data results in the corresponding section being hidden after loading. The product list starts with 24 items and uses the upstream category filter parameter.
 
-Initial reusable template scaffold. Exact drop-in wiring to a particular Dujiao-Next release still needs a compile check against that release's current component/store signatures.
+## Design behavior
+
+- Exactly four Home content sections, in order: Banner, announcement, category filter, product grid.
+- Banner reserves a 16:9 mobile / 21:9 desktop aspect ratio and only shows carousel dots when multiple banners exist.
+- Announcement bar is 42px high and opens the upstream announcement dialog.
+- Category chips are 36px high and horizontally scroll without a visible scrollbar.
+- Product grid uses 2 / 3 / 4 columns at mobile / tablet / desktop widths, with fixed 4:3 covers and two-line titles.
+- Light/dark appearance follows the root `.dark` class.
+- Surface color, border, highlight, radius, shadow, and blur are sourced from `glass-tokens.css`; unsupported `backdrop-filter` falls back to an opaque surface.
+- Autoplay and decorative transitions respect `prefers-reduced-motion`.
+
+## Validation status
+
+The Home implementation was authored against the upstream source files and signatures listed above. This standalone theme repository does not contain the upstream frontend's package manifest or dependencies, so a full Vite/TypeScript build must be run after copying the files into the target Dujiao-Next checkout.
