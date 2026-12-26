@@ -50,7 +50,7 @@
               <div class="text-xs text-muted-foreground">{{ t('orders.orderNo') }}</div>
               <div class="mt-1 flex items-center gap-2">
                 <span class="font-mono text-sm font-semibold text-foreground">{{ order.order_no }}</span>
-                <button type="button" class="copy-order-button" :aria-label="t('orderDetail.fulfillmentCopy')" @click="copyOrderNo">
+                <button type="button" class="copy-order-button" :aria-label="copiedOrderNo ? t('orderDetail.fulfillmentCopied') : t('orderDetail.fulfillmentCopy')" @click="copyOrderNo">
                   <Check v-if="copiedOrderNo" :size="14" />
                   <Copy v-else :size="14" />
                 </button>
