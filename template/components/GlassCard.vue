@@ -24,14 +24,15 @@ withDefaults(defineProps<{
 .glass-card {
   color: var(--glass-ink, inherit);
   background: var(--glass-surface, rgb(255 255 255 / 72%));
-  border: 1px solid var(--glass-border, rgb(255 255 255 / 65%));
+  border: 1px solid var(--glass-highlight, var(--glass-border, rgb(255 255 255 / 65%)));
   border-radius: var(--glass-radius-md, 18px);
+  box-shadow: var(--glass-shadow-soft);
   -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
   backdrop-filter: blur(var(--glass-blur, 20px)) saturate(1.4);
 }
-.glass-card--level-1 { box-shadow: 0 4px 18px rgb(20 30 50 / 6%); }
-.glass-card--level-2 { box-shadow: 0 10px 32px rgb(20 30 50 / 10%); }
-.glass-card--level-3 { box-shadow: 0 18px 48px rgb(20 30 50 / 14%); }
+.glass-card--level-1 { box-shadow: var(--glass-shadow-soft); }
+.glass-card--level-2 { box-shadow: var(--glass-shadow); }
+.glass-card--level-3 { box-shadow: var(--glass-shadow-floating); }
 .glass-card--interactive { transition: transform 180ms ease, box-shadow 180ms ease; }
 .glass-card--interactive:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) {
