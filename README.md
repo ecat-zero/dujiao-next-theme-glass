@@ -53,7 +53,7 @@ No banner or announcement data results in the corresponding section being hidden
 - **SKU:** `skus[]` filtered by `is_active`; selection uses `id`, display uses `sku_code` and `spec_values`, and SKU price uses `price_amount`. Unavailable choices are disabled using the upstream `resolveSkuAvailableStock` / `isSkuPurchasable` logic.
 - **Price and stock:** the existing `useProductDetail` and `resolveDetailPrice` preserve upstream wholesale → promotion → member → base price precedence, quantity limits, fulfillment-aware stock calculation, login requirements, and stock warnings.
 - **Cart and checkout:** add-to-cart uses the upstream `useCartStore.addItem` payload builder and validation; Buy Now uses `useBuyNowStore.setItem` and routes to `/checkout?mode=buynow`. Login-required purchases route to `/auth/login?redirect=...`.
-- **Content:** `product.content` is rendered through `processHtmlForDisplay`. The second tab deliberately uses verified fulfillment/purchase/stock fields and existing delivery reassurance translations; it does not assume separate `usage_guide` or `after_sales` API fields that the public product contract does not expose.
+- **Content:** `product.content` is rendered through `processHtmlForDisplay`. The second tab deliberately uses verified fulfillment and purchase fields plus existing delivery reassurance translations; stock status remains visible in the purchase badges; it does not assume separate `usage_guide` or `after_sales` API fields that the public product contract does not expose.
 
 ## Design behavior
 
