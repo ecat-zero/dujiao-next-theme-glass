@@ -75,7 +75,6 @@ const guideFacts = computed(() => {
   if (!product.value) return []
   const facts = [
     { label: t('productDetail.fulfillmentLabel'), value: fulfillmentLabel.value },
-    { label: t('products.stockStatus'), value: productStockLabel.value },
   ]
   return facts
 })
