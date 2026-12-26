@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getFirstImageUrl, getImageUrl } from '../../utils/image'
-import { useLocalized, useProductLabels } from '../../composables/useProduct'
+import { getFirstImageUrl, getImageUrl } from '../utils/image'
+import { useLocalized, useProductLabels } from '../composables/useProduct'
 
 const props = defineProps<{ product: any }>()
 const { t } = useI18n()
