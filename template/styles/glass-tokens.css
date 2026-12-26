@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  --glass-page: #f4f6fa;
+  --glass-ink: #171923;
+  --glass-muted: #697386;
+  --glass-surface: rgb(255 255 255 / 62%);
+  --glass-surface-strong: rgb(255 255 255 / 78%);
+  --glass-border: rgb(255 255 255 / 72%);
+  --glass-shadow: 0 12px 40px rgb(31 41 55 / 9%);
+  --glass-blur: 22px;
+  --glass-radius-sm: 12px;
+  --glass-radius-md: 18px;
+  --glass-radius-lg: 24px;
+  --glass-accent: #246bfe;
+  --glass-accent-ink: #fff;
+  --glass-nav-height: 56px;
+}
+
+.dark {
+  color-scheme: dark;
+  --glass-page: #0c1018;
+  --glass-ink: #f4f6fb;
+  --glass-muted: #9aa4b5;
+  --glass-surface: rgb(25 31 43 / 66%);
+  --glass-surface-strong: rgb(29 36 50 / 84%);
+  --glass-border: rgb(255 255 255 / 12%);
+  --glass-shadow: 0 14px 44px rgb(0 0 0 / 28%);
+  --glass-accent: #78a7ff;
+  --glass-accent-ink: #071329;
+}
+
+@media (min-width: 768px) {
+  :root { --glass-nav-height: 64px; }
+}
+
+.glass-page {
+  color: var(--glass-ink);
+  background: var(--glass-page);
+}
+
+.glass-surface {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background: var(--glass-surface-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-motion,
+  .glass-motion * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
