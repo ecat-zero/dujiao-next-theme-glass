@@ -276,7 +276,7 @@
           </div>
 
           <Button
-            class="mt-6 h-11.5 w-full rounded-[11px] bg-primary font-semibold text-primary-foreground shadow-xs hover:bg-primary/90"
+            class="glass-action mt-6 h-11 w-full rounded-full"
             :disabled="!canSubmit"
             @click="handleSubmit"
           >
@@ -349,7 +349,7 @@ void guestTurnstileRef
 }
 .checkout-summary { padding: 22px; box-shadow: var(--glass-shadow); }
 .glass-input { min-height: 40px; color: var(--glass-ink); background: var(--glass-surface-strong); border: 1px solid var(--glass-border); }
-.glass-page :deep(input), .glass-page :deep(textarea), .glass-page :deep(select) { min-height:40px; color:var(--glass-ink); background:var(--glass-surface-strong); border-color:var(--glass-border); border-radius:var(--glass-radius-sm); }
+.glass-page :deep(input), .glass-page :deep(textarea), .glass-page :deep(select) { min-height:40px; height:40px; color:var(--glass-ink); background:var(--glass-surface-strong); border-color:var(--glass-border); border-radius:var(--glass-radius-sm); }
 .glass-payment-option { border-color: var(--glass-border); background: var(--glass-surface-strong); color: var(--glass-ink); }
 .glass-payment-option[aria-pressed="true"] { border-color: var(--glass-accent); background: color-mix(in srgb, var(--glass-accent) 12%, var(--glass-surface)); box-shadow: var(--glass-shadow-soft); }
 .glass-action { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--glass-accent); background:var(--glass-accent); color:var(--glass-accent-ink); font-size:13px; font-weight:650; }
