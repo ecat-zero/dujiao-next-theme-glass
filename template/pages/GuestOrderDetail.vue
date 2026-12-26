@@ -117,10 +117,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Check, Copy } from 'lucide-vue-next'
 import GlassCard from '../../components/GlassCard.vue'
 import { copyText } from '../../utils/clipboard'
-import { ChevronLeft } from 'lucide-vue-next'
+import { Check, ChevronLeft, Copy } from 'lucide-vue-next'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
