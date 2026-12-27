@@ -78,7 +78,7 @@ onUnmounted(()=>{if(rotation)clearInterval(rotation)})
   <div v-if="filteredProducts.length" class="liquid-product-grid">
    <article v-for="p in filteredProducts" :key="p.id" class="liquid-product liquid-home-product" role="link" tabindex="0" @click="visitProduct(p)" @keydown.enter.prevent="visitProduct(p)">
     <div class="liquid-product__media"><img v-if="imageOf(p)&&!failedImages[String(p.id)]" :src="imageOf(p)" :alt="p.title" loading="lazy" @error="failedImages[String(p.id)]=true"><span v-else>{{Array.from(String(p.title))[0]}}</span><b v-if="p.tag" class="liquid-product-tag">{{p.tag}}</b></div>
-    <div class="liquid-product__body"><h3>{{p.title}}</h3><p>{{p.subtitle}}</p><div class="liquid-product__price"><del v-if="hasPromotionPrice(p)">¥{{formatPrice(p.price_amount)}}</del><strong>¥{{formatPrice(priceOf(p))}}</strong></div><span class="liquid-product-stock">{{getStockStatusLabel(p)}}</span></div>
+    <div class="liquid-product__body"><h3>{{p.title}}</h3><div class="liquid-home-product__meta"><div class="liquid-product__price"><del v-if="hasPromotionPrice(p)">¥{{formatPrice(p.price_amount)}}</del><strong>¥{{formatPrice(priceOf(p))}}</strong></div><span class="liquid-product-stock" :class="{'is-sold-out':isSoldOut(p)}">{{getStockStatusLabel(p)}}</span></div><button class="liquid-home-buy" type="button" @click.stop="visitProduct(p)">立即购买</button></div>
    </article>
   </div>
   <div v-else class="liquid-empty"><span>⌕</span><p>没有找到相关商品，试试其他关键词。</p></div>
