@@ -13,6 +13,7 @@ The upstream template registry supports `classic`, `vault`, and `atelier`. The H
 ## Repository contents
 
 - `template/styles/glass-tokens.css` — shared light/dark palette, radii, shadows, blur, border highlights, and reduced-motion rules.
+- `template/styles/atelier-glass.css` — Atelier-only ambient aurora, dock, and scoped glass overrides; append to the upstream Atelier stylesheet, not the global stylesheet.
 - `template/components/GlassCard.vue` — reusable glass surface.
 - `template/components/GlassNavbar.vue` — compact sticky navigation with guest order lookup and a floating overflow menu.
 - `template/components/GlassProductCard.vue` — equal-height product card with stock badge, localized price, and product-detail action.
@@ -29,6 +30,7 @@ Copy the files to these upstream locations:
 | This repository | Dujiao-Next customer frontend |
 | --- | --- |
 | `template/styles/glass-tokens.css` | Add to the customer frontend's global style layer and import it from the existing style entry |
+| `template/styles/atelier-glass.css` | Append to `frontend/user/src/templates/atelier/styles/atelier.css` (Atelier scope only) |
 | `template/components/GlassCard.vue` | `frontend/user/src/components/GlassCard.vue` |
 | `template/components/GlassNavbar.vue` | `frontend/user/src/components/GlassNavbar.vue` |
 | `template/components/GlassProductCard.vue` | `frontend/user/src/components/GlassProductCard.vue` |
@@ -80,6 +82,7 @@ No banner or announcement data results in the corresponding section being hidden
 - Product grid uses 2 / 3 / 4 columns at mobile / tablet / desktop widths, with fixed 4:3 covers and two-line titles.
 - Light/dark appearance follows the root `.dark` class.
 - Surface color, border, highlight, radius, shadow, and blur are sourced from `glass-tokens.css`; unsupported `backdrop-filter` falls back to an opaque surface.
+- Atelier ambient light and dock overrides live in `atelier-glass.css` and are scoped to `.atelier-scope` / `body.atelier-tokens`; do not import those overrides globally.
 - Autoplay and decorative transitions respect `prefers-reduced-motion`.
 - Product detail uses the shared GlassCard and tokenized surfaces, a fixed 4:3 gallery, 36px SKU/quantity controls, disabled unavailable SKUs, and readable Light/Dark rich-text styling with a non-backdrop-filter fallback.
 
