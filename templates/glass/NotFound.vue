@@ -74,7 +74,7 @@ const { brandSiteName, goBack } = useNotFound()
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.48));
   border-radius: 1.75rem;
   background: var(--glass-surface, rgba(255, 255, 255, 0.58));
-  box-shadow: 0 18px 55px rgba(31, 38, ci, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  box-shadow: 0 18px 55px rgba(31, 38, 50, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.62);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
 }
