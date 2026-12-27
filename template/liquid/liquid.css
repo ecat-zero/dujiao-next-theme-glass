@@ -400,3 +400,120 @@ body.liquid-tokens .liquid-info {
   body.liquid-tokens .liquid-info { padding: 18px 16px; }
   .liquid-info__content { padding: 13px; }
 }
+
+
+/* Screenshot-inspired search, brand tabs, and secondary product-type filters. */
+.liquid-home-search {
+  min-height: 84px;
+  margin: 0 0 18px;
+  padding: 0 28px;
+  gap: 22px;
+  border: 0;
+  border-radius: 30px;
+  background: #f3f4f6 !important;
+  box-shadow: none;
+}
+.liquid-home-search > svg {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #737986;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.liquid-home-search input {
+  padding: 0;
+  font-size: 28px;
+  color: #20232b;
+}
+.liquid-home-search input::placeholder { color: #737986; opacity: 1; }
+.liquid-home-search button { width: 34px; height: 34px; }
+.liquid-brand-filters {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 18px 0 0;
+  margin: 0 0 18px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.liquid-brand-filters::-webkit-scrollbar,
+.liquid-type-filters::-webkit-scrollbar { display: none; }
+.liquid-brand-filters button {
+  min-height: 82px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 30px;
+  border: 3px solid #d1d5db;
+  border-radius: 34px;
+  background: #fff;
+  color: #17191f;
+  white-space: nowrap;
+  font-size: 27px;
+  font-weight: 700;
+}
+.liquid-brand-filters button.is-selected {
+  border-color: #17191f;
+  background: #17191f;
+  color: #fff;
+}
+.liquid-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 500;
+}
+.liquid-brand-mark.is-claude { color: #d97757; }
+.liquid-brand-filters button.is-selected .liquid-brand-mark { color: #fff; }
+.liquid-brand-count {
+  color: #777e89;
+  font-size: 25px;
+  font-weight: 600;
+}
+.liquid-brand-filters button.is-selected .liquid-brand-count { color: #aeb0b5; }
+.liquid-type-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 18px 0 4px;
+  margin: 0 0 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.liquid-type-filters button {
+  min-height: 72px;
+  flex: 0 0 auto;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: #555b67;
+  white-space: nowrap;
+  font-size: 25px;
+  font-weight: 500;
+}
+.liquid-type-filters button.is-selected {
+  background: #e9ebef;
+  color: #17191f;
+  font-weight: 750;
+}
+@media (max-width: 760px) {
+  .liquid-home-search { min-height: 62px; padding: 0 18px; border-radius: 22px; gap: 14px; }
+  .liquid-home-search > svg { width: 28px; height: 28px; }
+  .liquid-home-search input { font-size: 21px; }
+  .liquid-brand-filters { gap: 12px; padding-top: 12px; margin-bottom: 10px; }
+  .liquid-brand-filters button { min-height: 60px; gap: 10px; padding: 0 18px; border-width: 2px; border-radius: 25px; font-size: 19px; }
+  .liquid-brand-mark { width: 28px; height: 28px; font-size: 28px; }
+  .liquid-brand-count { font-size: 18px; }
+  .liquid-type-filters { gap: 6px; padding-top: 10px; }
+  .liquid-type-filters button { min-height: 54px; padding: 0 18px; border-radius: 20px; font-size: 18px; }
+}
