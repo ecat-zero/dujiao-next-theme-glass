@@ -461,9 +461,10 @@
 @media (hover:hover) {
   .glass-bottom-nav__item:hover { transform: translateY(-1px); }
 }
-@media (min-width: 768px) {
-  .glass-bottom-nav { display: none; }
-}
+/* Bottom navigation remains visible on desktop and mobile. */
+.glass-layout .main-content { padding-bottom: 104px; }
+.glass-layout .site-footer { padding-bottom: 112px; }
+.glass-layout .back-to-top { bottom: 104px; }
 @media (max-width: 767px) {
   .glass-layout .main-content { padding-bottom: 92px; }
   .glass-layout .site-footer { padding-bottom: 100px; }
