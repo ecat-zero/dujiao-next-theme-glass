@@ -11,9 +11,9 @@
 .atelier-scope,
 body.atelier-tokens {
   --glass-page: transparent;
-  --glass-ink: var(--at-ink, var(--glass-ink));
-  --glass-muted: var(--at-ink-3, var(--glass-muted));
-  --glass-accent: var(--at-brand, var(--glass-accent));
+  --glass-ink: var(--at-ink, #171923);
+  --glass-muted: var(--at-ink-3, #697386);
+  --glass-accent: var(--at-brand, #4f46e5);
   --glass-blur: 30px;
   --glass-saturate: 1.9;
   --glass-brightness: 1.1;
@@ -64,7 +64,8 @@ body.atelier-tokens.dark {
 }
 
 /* Keep the page transparent so the fixed aurora can be seen through glass. */
-.atelier-scope {
+.atelier-scope,
+body.atelier-tokens {
   position: relative;
   isolation: isolate;
   background: transparent !important;
@@ -72,8 +73,8 @@ body.atelier-tokens.dark {
     radial-gradient(rgb(79 70 229 / 7%) .7px, transparent .7px) !important;
   background-size: 26px 26px !important;
 }
-.atelier-scope::before,
-body.atelier-tokens::before {
+body.atelier-tokens::before,
+body:not(.atelier-tokens) .atelier-scope::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -91,10 +92,10 @@ body.atelier-tokens.dark {
   background-image:
     radial-gradient(rgb(255 255 255 / 7%) .7px, transparent .7px) !important;
 }
-.dark .atelier-scope::before,
 .dark body.atelier-tokens::before,
 body.dark.atelier-tokens::before,
-body.atelier-tokens.dark::before {
+body.atelier-tokens.dark::before,
+.dark body:not(.atelier-tokens) .atelier-scope::before {
   background:
     radial-gradient(ellipse 76% 60% at 5% 0%, rgb(79 70 229 / 30%), transparent 70%),
     radial-gradient(ellipse 62% 52% at 100% 12%, rgb(14 165 233 / 23%), transparent 72%),
