@@ -72,7 +72,6 @@ onUnmounted(()=>{if(rotation)clearInterval(rotation)})
   <div class="liquid-info__content">{{announcementText}}</div>
  </section>
  <section class="liquid-catalog">
-  <header class="liquid-catalog__heading"><div><span class="liquid-eyebrow">THE COLLECTION</span><h2>精选商品</h2></div><span class="liquid-count">{{filteredProducts.length}} 件商品</span></header>
   <label class="liquid-search liquid-home-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg><input v-model="searchText" type="search" placeholder="搜索商品" aria-label="搜索商品"><button v-if="searchText" type="button" aria-label="清空搜索" @click="searchText=''">×</button></label>
   <nav class="liquid-brand-filters" aria-label="品牌分类"><button v-for="brand in brands" :key="brand.id" :class="{'is-selected':activeBrand===brand.id}" @click="filterBrand(brand.id)"><span v-if="brand.mark" class="liquid-brand-mark" :class="'is-'+brand.id.toLowerCase()">{{brand.mark}}</span><strong>{{brand.name}}</strong><span class="liquid-brand-count">{{brand.count}}</span></button></nav>
   <nav class="liquid-type-filters" aria-label="商品类型"><button v-for="type in productTypes" :key="type.id" :class="{'is-selected':activeType===type.id}" @click="filterType(type.id)">{{type.name}}</button></nav>
