@@ -86,6 +86,8 @@ const open = () => {
 
 <style scoped>
 .glass-product {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-width: 0;
   height: 100%;
@@ -93,23 +95,48 @@ const open = () => {
   padding: 7px;
   color: var(--glass-ink);
   background: var(--glass-surface);
-  border: 1px solid var(--glass-highlight);
+  border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius-lg);
   box-shadow: var(--glass-shadow-soft);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  -webkit-backdrop-filter:
+    blur(var(--glass-blur))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness));
+  backdrop-filter:
+    blur(var(--glass-blur))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness));
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.glass-product::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 30%),
+    transparent 35%,
+    transparent 75%,
+    rgb(255 255 255 / 5%)
+  );
+}
+.glass-product__cover,
+.glass-product__body {
+  position: relative;
+  z-index: 1;
 }
 .glass-product__cover {
-  position: relative;
   display: grid;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   place-items: center;
   color: var(--glass-muted);
-  background: var(--glass-surface-strong);
+  background: var(--glass-surface-inner);
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius-md);
 }
@@ -135,7 +162,14 @@ const open = () => {
   color: var(--glass-ink);
   background: var(--glass-surface-strong);
 }
-.glass-product__body { display: flex; min-height: 0; flex: 1; flex-direction: column; padding: 11px 5px 5px; }
+.glass-product__body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 11px 5px 5px;
+  background: transparent;
+}
 .glass-product__title {
   display: -webkit-box;
   min-height: 2.7em;
@@ -147,10 +181,36 @@ const open = () => {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.glass-product__footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
-.glass-product__price { display: flex; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; font-variant-numeric: tabular-nums; }
-.glass-product__original { width: 100%; color: var(--glass-muted); font-size: 10px; text-decoration: line-through; }
-.glass-product__amount { overflow: hidden; color: var(--glass-ink); font-size: 18px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.glass-product__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.glass-product__price {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 5px;
+  font-variant-numeric: tabular-nums;
+}
+.glass-product__original {
+  width: 100%;
+  color: var(--glass-muted);
+  font-size: 10px;
+  text-decoration: line-through;
+}
+.glass-product__amount {
+  overflow: hidden;
+  color: var(--glass-ink);
+  font-size: 18px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .glass-product__currency { color: var(--glass-muted); font-size: 10px; font-weight: 600; }
 .glass-product__action {
   display: inline-flex;
@@ -170,10 +230,27 @@ const open = () => {
 .glass-product__action:disabled { opacity: .45; cursor: not-allowed; }
 .glass-product.is-sold-out .glass-product__stock { opacity: .85; }
 @media (hover: hover) {
-  .glass-product:hover { transform: translateY(-2px); box-shadow: var(--glass-shadow); }
+  .glass-product:hover {
+    transform: translateY(-3px);
+    border-color: var(--glass-highlight);
+    box-shadow: var(--glass-shadow-floating);
+  }
+}
+.dark .glass-product { border-color: var(--glass-rim, var(--glass-border)); }
+.dark .glass-product::before {
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 16%),
+    transparent 38%,
+    transparent 72%,
+    rgb(129 140 248 / 9%)
+  );
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-product { transition: none; }
   .glass-product:hover { transform: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-product { background: var(--glass-surface-strong); }
 }
 </style>
