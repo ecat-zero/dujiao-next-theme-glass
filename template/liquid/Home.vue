@@ -11,10 +11,21 @@ const banners=ref([
 ])
 const bannerIndex=ref(0)
 const currentBanner=computed(()=>banners.value[bannerIndex.value]??null)
-const categories=ref([
- {id:1,name:'热门推荐'},{id:2,name:'会员服务'},{id:3,name:'软件工具'},{id:4,name:'游戏娱乐'},{id:5,name:'数字生活'}
+const brands=ref([
+ {id:'all',name:'全部',count:30,mark:''},
+ {id:'ChatGPT',name:'ChatGPT',count:11,mark:'◎'},
+ {id:'Claude',name:'Claude',count:8,mark:'✳'},
+ {id:'Gemini',name:'Gemini',count:6,mark:'✦'},
+ {id:'其他',name:'其他',count:5,mark:'◈'}
 ])
-const activeCategory=ref<number|null>(null)
+const productTypes=ref([
+ {id:'all',name:'全部类型'},
+ {id:'account_recharge',name:'账号充值'},
+ {id:'finished_account',name:'成品账号'},
+ {id:'proxy_ip',name:'代理 IP'}
+])
+const activeBrand=ref('all')
+const activeType=ref('all')
 const announcement=ref({title:'商城公告',content:'欢迎来到我们的数字商品商城！当前首页展示为模拟数据，商品、价格及库存仅用于页面预览，不代表真实在售状态。'})
 const failedImages=ref<Record<string,boolean>>({})
 const products=ref([
@@ -27,7 +38,7 @@ const products=ref([
  {id:107,category_id:2,title:'学习平台会员',subtitle:'课程资源随时学习',price_amount:49,promotion_price_amount:null,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80',tag:'会员'},
  {id:108,category_id:4,title:'游戏数字礼包',subtitle:'热门游戏专属福利',price_amount:68,promotion_price_amount:58,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80',tag:'优惠'}
 ])
-const filteredProducts=computed(()=>products.value.filter(p=>(activeCategory.value===null||p.category_id===activeCategory.value)&&(!searchText.value.trim()||String(p.title+' '+p.subtitle).toLowerCase().includes(searchText.value.trim().toLowerCase()))))
+const filteredProducts=computed(()=>products.value.filter(p=>(activeBrand.value==='all'||p.brand===activeBrand.value)&&(activeType.value==='all'||p.type===activeType.value)&&(!searchText.value.trim()||String(p.title+' '+p.subtitle+' '+(p.brand||'')).toLowerCase().includes(searchText.value.trim().toLowerCase()))))
 const announcementText=computed(()=>announcement.value.content)
 function getLocalizedText(value:any):string{return typeof value==='string'?value:String(value?.['zh-CN']||value?.['en-US']||'')}
 function formatPrice(value:any):string{return Number(value).toFixed(2)}
@@ -38,7 +49,8 @@ function getStockStatusLabel(p:any):string{return isSoldOut(p)?'暂时缺货':'�
 function imageOf(p:any):string{return p.image||''}
 function visitProduct(p:any){void router.push('/products')}
 function visitBanner(){void router.push('/products')}
-function filterBy(id:number|null){activeCategory.value=id}
+function filterBrand(id:string){activeBrand.value=id}
+function filterType(id:string){activeType.value=id}
 let rotation:ReturnType<typeof setInterval>|undefined
 onMounted(()=>{rotation=setInterval(()=>bannerIndex.value=(bannerIndex.value+1)%banners.value.length,6500)})
 onUnmounted(()=>{if(rotation)clearInterval(rotation)})
@@ -61,8 +73,9 @@ onUnmounted(()=>{if(rotation)clearInterval(rotation)})
  </section>
  <section class="liquid-catalog">
   <header class="liquid-catalog__heading"><div><span class="liquid-eyebrow">THE COLLECTION</span><h2>精选商品</h2></div><span class="liquid-count">{{filteredProducts.length}} 件商品</span></header>
-  <label class="liquid-search liquid-home-search"><span aria-hidden="true">⌕</span><input v-model="searchText" type="search" placeholder="搜索商品名称或关键词…" aria-label="搜索商品"><button v-if="searchText" type="button" aria-label="清空搜索" @click="searchText=''">×</button></label>
-  <nav class="liquid-filters" aria-label="商品分类"><button :class="{'is-selected':activeCategory===null}" @click="filterBy(null)">全部</button><button v-for="cat in categories" :key="cat.id" :class="{'is-selected':activeCategory===cat.id}" @click="filterBy(cat.id)">{{cat.name}}</button></nav>
+  <label class="liquid-search liquid-home-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg><input v-model="searchText" type="search" placeholder="搜索商品" aria-label="搜索商品"><button v-if="searchText" type="button" aria-label="清空搜索" @click="searchText=''">×</button></label>
+  <nav class="liquid-brand-filters" aria-label="品牌分类"><button v-for="brand in brands" :key="brand.id" :class="{'is-selected':activeBrand===brand.id}" @click="filterBrand(brand.id)"><span v-if="brand.mark" class="liquid-brand-mark" :class="'is-'+brand.id.toLowerCase()">{{brand.mark}}</span><strong>{{brand.name}}</strong><span class="liquid-brand-count">{{brand.count}}</span></button></nav>
+  <nav class="liquid-type-filters" aria-label="商品类型"><button v-for="type in productTypes" :key="type.id" :class="{'is-selected':activeType===type.id}" @click="filterType(type.id)">{{type.name}}</button></nav>
   <div v-if="filteredProducts.length" class="liquid-product-grid">
    <article v-for="p in filteredProducts" :key="p.id" class="liquid-product liquid-home-product" role="link" tabindex="0" @click="visitProduct(p)" @keydown.enter.prevent="visitProduct(p)">
     <div class="liquid-product__media"><img v-if="imageOf(p)&&!failedImages[String(p.id)]" :src="imageOf(p)" :alt="p.title" loading="lazy" @error="failedImages[String(p.id)]=true"><span v-else>{{Array.from(String(p.title))[0]}}</span><b v-if="p.tag" class="liquid-product-tag">{{p.tag}}</b></div>
