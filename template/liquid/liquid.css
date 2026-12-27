@@ -261,3 +261,32 @@ body.liquid-tokens .liquid-detail__image {
   border-color: #aeb9c9 !important;
   background: #fff !important;
 }
+
+
+/* Homepage sections: clean white surfaces; preserve banner artwork */
+body.liquid-tokens .liquid-home,
+body.liquid-tokens .liquid-hero,
+body.liquid-tokens .liquid-info,
+body.liquid-tokens .liquid-catalog,
+body.liquid-tokens .liquid-search,
+body.liquid-tokens .liquid-product,
+body.liquid-tokens .liquid-product__media,
+body.liquid-tokens .liquid-product__body,
+body.liquid-tokens .glass-announcement,
+body.liquid-tokens .glass-category:not(.is-active) {
+  background-color: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.liquid-tokens .liquid-hero {
+  background-color: #fff !important;
+}
+body.liquid-tokens .liquid-search {
+  border-color: #e5e7eb;
+  box-shadow: none;
+}
+body.liquid-tokens .liquid-product,
+body.liquid-tokens .liquid-info,
+body.liquid-tokens .liquid-catalog {
+  box-shadow: none;
+}
