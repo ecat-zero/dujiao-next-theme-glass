@@ -8,7 +8,7 @@ const router=useRouter(), {t}=useI18n(), app=useAppStore()
 const siteCurrency=computed(()=>String(app.config?.currency||'CNY').toUpperCase())
 const searchText=ref('')
 const banners=ref([
- {title:'发现值得拥有的好物',subtitle:'精选数字商品与优质服务，让每一次选择都简单安心。',image:'https://images.unsplash.com/photo-149購物?auto=format&fit=crop&w=1800&q=85',link_value:'/products',link_type:'internal'},
+ {title:'发现值得拥有的好物',subtitle:'精选数字商品与优质服务，让每一次选择都简单安心。',image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85',link_value:'/products',link_type:'internal'},
  {title:'数字生活，一站拥有',subtitle:'精选会员权益、软件工具与热门数字商品。',image:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85',link_value:'/products',link_type:'internal'},
  {title:'好商品，清晰选购',subtitle:'分类浏览、快速搜索，轻松找到你需要的商品。',image:'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1800&q=85',link_value:'/products',link_type:'internal'}
 ])
@@ -22,11 +22,11 @@ const announcement=ref({title:'商城公告',content:'欢迎来到我们的数�
 const announcementOpen=ref(false)
 const failedImages=ref<Record<string,boolean>>({})
 const products=ref([
- {id:101,category_id:2,title:'影音会员月卡',subtitle:'畅享高清影视内容',price_amount:25,promotion_price_amount:18,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1489599849927-2ee91....?auto=format&fit=crop&w=700&q=80',tag:'限时优惠'},
+ {id:101,category_id:2,title:'影音会员月卡',subtitle:'畅享高清影视内容',price_amount:25,promotion_price_amount:18,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80',tag:'限时优惠'},
  {id:102,category_id:2,title:'音乐会员月卡',subtitle:'高品质音乐与无损音质',price_amount:18,promotion_price_amount:15,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80',tag:'热门'},
  {id:103,category_id:3,title:'效率办公软件',subtitle:'提升日常工作效率',price_amount:39,promotion_price_amount:null,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80',tag:'实用工具'},
  {id:104,category_id:4,title:'游戏点券礼包',subtitle:'热门游戏数字充值',price_amount:50,promotion_price_amount:45,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80',tag:'热销'},
- {id:105,category_id:5,title:'云存储空间',subtitle:'安全存储你的重要文件',price_amount:30,promotion_price_amount:null,stock_status:'in_stock',image:'https://images.unsplash.com/photo- storage?auto=format&fit=crop&w=700&q=80',tag:'便捷'},
+ {id:105,category_id:5,title:'云存储空间',subtitle:'安全存储你的重要文件',price_amount:30,promotion_price_amount:null,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80',tag:'便捷'},
  {id:106,category_id:3,title:'设计素材合集',subtitle:'精选创作资源与模板',price_amount:29,promotion_price_amount:22,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=700&q=80',tag:'精选'},
  {id:107,category_id:2,title:'学习平台会员',subtitle:'课程资源随时学习',price_amount:49,promotion_price_amount:null,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80',tag:'会员'},
  {id:108,category_id:4,title:'游戏数字礼包',subtitle:'热门游戏专属福利',price_amount:68,promotion_price_amount:58,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80',tag:'优惠'}
