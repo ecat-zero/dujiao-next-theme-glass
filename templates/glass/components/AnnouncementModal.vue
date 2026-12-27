@@ -194,4 +194,12 @@ onBeforeUnmount(() => {
       </div>
     </Transition>
   </Teleport>
-</template>\n\n<style scoped>\n.glass-announcement { border-color: rgb(255 255 255 / 52%); background: rgb(255 255 255 / 76%); box-shadow: 0 24px 80px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 70%); -webkit-backdrop-filter: blur(24px) saturate(155%); backdrop-filter: blur(24px) saturate(155%); }\n:deep(.glass-modal-action) { border: 1px solid rgb(255 255 255 / 65%); color: #20242c; background: rgb(255 255 255 / 45%); box-shadow: 0 8px 22px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 70%); backdrop-filter: blur(16px); }\n:deep(.glass-modal-link) { border: 0; background: transparent; box-shadow: none; }\n:global(.dark) .glass-announcement { border-color: rgb(255 255 255 / 14%); background: rgb(28 31 38 / 88%); }\n:global(.dark) :deep(.glass-modal-action) { color: #f3f4f6; border-color: rgb(255 255 255 / 18%); background: rgb(255 255 255 / 10%); }\n</style>
+</template>
+
+<style scoped>
+.glass-announcement { border-color: rgb(255 255 255 / 52%); background: rgb(255 255 255 / 76%); box-shadow: 0 24px 80px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 70%); -webkit-backdrop-filter: blur(24px) saturate(155%); backdrop-filter: blur(24px) saturate(155%); }
+:deep(.glass-modal-action) { border: 1px solid rgb(255 255 255 / 65%); color: #20242c; background: rgb(255 255 255 / 45%); box-shadow: 0 8px 22px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 70%); backdrop-filter: blur(16px); }
+:deep(.glass-modal-link) { border: 0; background: transparent; box-shadow: none; }
+:global(.dark) .glass-announcement { border-color: rgb(255 255 255 / 14%); background: rgb(28 31 38 / 88%); }
+:global(.dark) :deep(.glass-modal-action) { color: #f3f4f6; border-color: rgb(255 255 255 / 18%); background: rgb(255 255 255 / 10%); }
+</style>
