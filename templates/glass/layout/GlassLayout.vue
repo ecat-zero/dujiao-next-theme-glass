@@ -110,6 +110,9 @@
       </div>
     </footer>
 
+    <!-- Apple 风格液态玻璃底部导航：固定三个入口：首页、购物车、我的 -->
+    <GlassBottomNav />
+
     <!-- 返回顶部：页面滚动一定距离后显示 -->
     <button
       v-show="showBackToTop"
@@ -131,6 +134,7 @@ import './styles/glass.css'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Moon, Sun, ClipboardList } from 'lucide-vue-next'
+import GlassBottomNav from '../components/GlassBottomNav.vue'
 import { useAppStore } from '@/stores/app'
 
 const { t } = useI18n()
