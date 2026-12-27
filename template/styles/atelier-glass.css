@@ -319,3 +319,33 @@ body.atelier-tokens.dark {
     backdrop-filter: none;
   }
 }
+
+
+/* Keep the upstream Atelier mobile menu and guest-order action intact. */
+.atelier-scope .prism-dock a[href="/guest/orders"] {
+  display: inline-flex !important;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 11px;
+  color: var(--glass-ink) !important;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 76%);
+  font-size: 12px;
+}
+.atelier-scope .prism-dock button[aria-label*="more"],
+.atelier-scope .prism-dock button[aria-label*="更多"] {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 76%);
+}
+.atelier-scope .prism-dock [role="menu"],
+.atelier-scope .atelier-scope-drawer {
+  background: var(--glass-surface-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-floating);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
