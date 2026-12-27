@@ -2,10 +2,11 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Megaphone } from 'lucide-vue-next'
+import { Mail, MessageCircle, Send, ExternalLink } from 'lucide-vue-next'
 import { bannerAPI, categoryAPI, productAPI } from '../../api'
 import { useAppStore } from '../../stores/app'
 import { useLocalized } from '../../composables/useProduct'
+import { useFooterConfig } from '../../composables/useFooterConfig'
 import { type HomeAnnouncement } from '../../composables/useAnnouncement'
 import { getImageUrl } from '../../utils/image'
 import AnnouncementModal from '../../components/AnnouncementModal.vue'
@@ -16,6 +17,7 @@ const router = useRouter()
 const { t } = useI18n()
 const appStore = useAppStore()
 const { getLocalizedText } = useLocalized()
+const { brandDescription, contact, brandSiteName } = useFooterConfig()
 
 const bannerLoading = ref(true)
 const banners = ref<any[]>([])
@@ -53,6 +55,19 @@ const announcementText = computed(() => {
 const announcementExists = computed(() => Boolean(
   announcement.value?.version && (announcementTitle.value || announcementText.value),
 ))
+const contactItems = computed(() => [
+  { key: 'telegram', label: 'Telegram', value: contact.value?.telegram, icon: Send },
+  { key: 'whatsapp', label: 'WhatsApp', value: contact.value?.whatsapp, icon: MessageCircle },
+  { key: 'email', label: 'Email', value: contact.value?.email, icon: Mail },
+  { key: 'support', label: 'Support', value: contact.value?.support_url, icon: ExternalLink },
+].filter(item => Boolean(item.value)))
+const contactHref = (key: string, value: string) => {
+  const target = String(value || '').trim()
+  if (key === 'email') return target.startsWith('mailto:') ? target : `mailto:${target}`
+  if (/^https?:\\/\\//i.test(target)) return target
+  if (key === 'telegram') return `https://t.me/${target.replace(/^@/, '')}`
+  return target
+}
 
 const categories = ref<any[]>([])
 const selectedCategory = ref<number | null>(null)
@@ -205,13 +220,33 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- 2. Announcement bar -->
-    <section v-if="announcementExists" class="glass-home__section">
-      <GlassCard as="button" class="glass-announcement" interactive @click="openAnnouncement">
-        <Megaphone class="glass-announcement__icon" aria-hidden="true" />
-        <span class="glass-announcement__title">{{ announcementTitle || t('nav.notice') }}</span>
-        <span class="glass-announcement__preview">{{ announcementText }}</span>
-        <span class="glass-announcement__more">{{ t('common.viewDetails') }}</span>
+    <!-- 2. Store introduction and announcement -->
+    <section v-if="announcementExists || brandDescription || contactItems.length" class="glass-home__section">
+      <GlassCard class="glass-announcement" level="2">
+        <div class="glass-announcement__intro">
+          <p v-if="brandDescription" class="glass-announcement__description">{{ brandDescription }}</p>
+          <p v-else-if="announcementText" class="glass-announcement__description">{{ announcementText }}</p>
+          <p v-if="announcementExists && announcementTitle" class="glass-announcement__notice-title">
+            {{ announcementTitle }}
+          </p>
+          <button v-if="announcementExists" type="button" class="glass-announcement__more" @click="openAnnouncement">
+            {{ t('common.viewDetails') }}
+          </button>
+        </div>
+        <div v-if="contactItems.length" class="glass-announcement__contacts">
+          <a
+            v-for="item in contactItems"
+            :key="item.key"
+            class="glass-contact"
+            :href="contactHref(item.key, String(item.value))"
+            :target="item.key === 'email' ? undefined : '_blank'"
+            :rel="item.key === 'email' ? undefined : 'noopener noreferrer'"
+          >
+            <span class="glass-contact__icon"><component :is="item.icon" aria-hidden="true" /></span>
+            <span class="glass-contact__label">{{ item.label }}</span>
+            <span class="glass-contact__value">{{ item.value }}</span>
+          </a>
+        </div>
       </GlassCard>
     </section>
 
@@ -338,16 +373,28 @@ onUnmounted(() => {
 }
 .glass-banner__dot.is-active { width: 20px; background: var(--glass-banner-dot-active); }
 .glass-announcement {
-  display: flex; width: 100%; height: 42px; align-items: center; gap: 9px;
-  padding: 0 13px; overflow: hidden; color: var(--glass-ink); text-align: left; cursor: pointer;
+  display: flex; width: 100%; flex-direction: column; gap: 16px;
+  padding: 22px; color: var(--glass-ink);
 }
-.glass-announcement__icon { width: 16px; height: 16px; flex: 0 0 auto; color: var(--glass-accent); }
-.glass-announcement__title { flex: 0 0 auto; font-size: 12px; font-weight: 700; }
-.glass-announcement__preview {
-  min-width: 0; overflow: hidden; color: var(--glass-muted); font-size: 12px;
-  text-overflow: ellipsis; white-space: nowrap;
+.glass-announcement__intro { display: grid; gap: 9px; }
+.glass-announcement__description { color: var(--glass-ink); font-size: 14px; line-height: 1.85; }
+.glass-announcement__notice-title { color: var(--glass-muted); font-size: 12px; font-weight: 700; }
+.glass-announcement__more {
+  justify-self: start; min-height: 30px; padding: 0 12px; color: var(--glass-accent);
+  background: var(--glass-surface-inner); border: 1px solid var(--glass-border);
+  border-radius: 999px; font-size: 11px; font-weight: 650; cursor: pointer;
 }
-.glass-announcement__more { flex: 0 0 auto; margin-left: auto; color: var(--glass-accent); font-size: 11px; font-weight: 650; }
+.glass-announcement__contacts { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--glass-border); }
+.glass-contact { display: flex; min-width: 0; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.glass-contact__icon {
+  display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center;
+  color: #fff; background: linear-gradient(145deg, #f17c9d, #ce4778);
+  border: 1px solid rgb(255 255 255 / 68%); border-radius: 11px;
+  box-shadow: 0 5px 14px rgb(206 71 120 / 18%), inset 0 1px 0 rgb(255 255 255 / 42%);
+}
+.glass-contact__icon :deep(svg) { width: 17px; height: 17px; }
+.glass-contact__label { flex: 0 0 auto; color: var(--glass-muted); font-size: 13px; }
+.glass-contact__value { min-width: 0; overflow: hidden; color: var(--glass-accent); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .glass-categories {
   display: flex; gap: 8px; overflow-x: auto; padding: 1px 1px 3px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -397,7 +444,11 @@ onUnmounted(() => {
   .glass-banner__title { font-size: 21px; }
   .glass-banner__subtitle { display: none; }
   .glass-banner__dots { right: 12px; bottom: 12px; }
-  .glass-announcement__title, .glass-announcement__more { display: none; }
+  .glass-announcement { padding: 18px; gap: 13px; }
+  .glass-announcement__description { font-size: 13px; }
+  .glass-contact { gap: 9px; }
+  .glass-contact__icon { width: 32px; height: 32px; }
+  .glass-contact__label, .glass-contact__value { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-banner--skeleton { animation: none; }
