@@ -90,3 +90,26 @@ No banner or announcement data results in the corresponding section being hidden
 ## Validation status
 
 The Home, ProductDetail, Checkout, and order-detail implementations were authored against the upstream source files and signatures listed above. This standalone theme repository does not contain the upstream frontend's package manifest or dependencies, so a full Vite/TypeScript build must be run after copying the files into the target Dujiao-Next checkout.
+
+
+## Independent Liquid template (new)
+
+This repository also ships an **independent Liquid template package**. It is not an Atelier variant and does not require `atelier.css` or `atelier-glass.css`.
+
+- `template/liquid/LiquidLayout.vue` — independent layout shell with brand identity, guest order lookup, and caller-supplied navigation items.
+- `template/liquid/Home.vue` — standalone Banner → store introduction/announcement → horizontal category capsules → compact product cards. It reuses the upstream API/store/composable contracts and the shared glass card components.
+- `template/liquid/liquid.css` — Liquid-only glacier background, translucent surfaces, system-blue selected category, and dark-mode tokens. All global selectors are gated by `body.liquid-tokens`.
+
+### Install Liquid into the upstream storefront
+
+Copy:
+
+| This repository | Upstream destination |
+| --- | --- |
+| `template/liquid/LiquidLayout.vue` | `frontend/user/src/templates/liquid/LiquidLayout.vue` |
+| `template/liquid/Home.vue` | `frontend/user/src/templates/liquid/Home.vue` |
+| `template/liquid/liquid.css` | `frontend/user/src/templates/liquid/liquid.css` |
+
+Import `liquid.css` from `LiquidLayout.vue` only. Add the Liquid branch to the upstream template registry and App entry separately; those application files are intentionally not duplicated in this template-assets repository. Pass the existing storefront navigation items into `LiquidLayout` as `menuItems` so configured Blog/About/custom links are retained. Keep the shared dialog/control CSS exclusion for `body:not(.liquid-tokens)` in the upstream global stylesheet.
+
+The Liquid Home page intentionally retains the same upstream banner, announcement, category, product, pricing, stock, and product-detail navigation contracts as the Glass/Atelier Home page. No Atelier stylesheet is imported, and no Classic/Vault/Atelier source files are changed.
