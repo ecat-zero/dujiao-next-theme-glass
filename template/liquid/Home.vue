@@ -4,15 +4,33 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { bannerAPI, categoryAPI, productAPI } from '../../api'
 import { useAppStore } from '../../stores/app'
-import { useLocalized, useProductLabels } from '../../composables/useProduct'
-import { useFooterConfig } from '../../composables/useFooterConfig'
 import { type HomeAnnouncement } from '../../composables/useAnnouncement'
 import { getFirstImageUrl, getImageUrl } from '../../utils/image'
 
 const router=useRouter(), {t}=useI18n(), app=useAppStore()
-const {getLocalizedText,formatPrice,siteCurrency}=useLocalized()
-const {isSoldOut,getStockStatusLabel,hasPromotionPrice,getPromotionPriceAmount,getCardExclusivePrice}=useProductLabels()
-const {brandDescription,contact}=useFooterConfig()
+const siteCurrency=computed(()=>String(app.config?.currency||'CNY').toUpperCase())
+const getLocalizedText=(value:any):string=>{
+ if(typeof value==='string')return value
+ if(!value||typeof value!=='object')return ''
+ return String(value[app.locale]||value['zh-CN']||value['en-US']||'')
+}
+const formatPrice=(value:any):string=>{
+ if(value===null||value===undefined||value==='')return '-'
+ const number=Number(value)
+ return Number.isFinite(number)?number.toFixed(2):String(value)
+}
+const hasPromotionPrice=(p:any)=>Number.isFinite(Number(p?.price_amount))&&Number.isFinite(Number(p?.promotion_price_amount))&&Number(p.promotion_price_amount)>=0&&Number(p.promotion_price_amount)<Number(p.price_amount)
+const getPromotionPriceAmount=(p:any)=>p?.promotion_price_amount
+const isSoldOut=(p:any)=>Boolean(p?.is_sold_out||p?.stock_status==='out_of_stock')
+const getStockStatusLabel=(p:any)=>{
+ const status=p?.stock_status
+ if(status==='unlimited')return t('products.stockStatus.unlimited')
+ if(status==='out_of_stock')return t('products.stockStatus.outOfStock')
+ if(status==='low_stock')return t('products.stockStatus.lowStock')
+ return t('products.stockStatus.inStock')
+}
+const brandDescription=computed(()=>getLocalizedText(app.config?.brand?.site_description))
+const contact=computed(()=>app.config?.contact||{})
 const banners=ref<any[]>([]), bannerIndex=ref(0), categories=ref<any[]>([])
 const activeCategory=ref<number|null>(null), products=ref<any[]>([]), loading=ref(true)
 const announcement=ref<HomeAnnouncement|null>(null), announcementOpen=ref(false)
@@ -34,7 +52,7 @@ async function refreshProducts(){
 }
 async function filterBy(id:number|null){if(activeCategory.value===id)return;activeCategory.value=id;await refreshProducts()}
 function imageOf(p:any){return getFirstImageUrl(p?.images)||(p?.category?.icon?getImageUrl(p.category.icon):'')}
-function priceOf(p:any){const special=getCardExclusivePrice(p);return special!==null?special:(hasPromotionPrice(p)?getPromotionPriceAmount(p):p?.price_amount)}
+function priceOf(p:any){return hasPromotionPrice(p)?getPromotionPriceAmount(p):p?.price_amount}
 function visitProduct(p:any){const slug=String(p?.slug||'').trim();if(slug)void router.push('/products/'+slug)}
 function visitBanner(){const b=currentBanner.value,target=String(b?.link_value||'').trim();if(!target||b?.link_type==='none')return;if(b?.link_type==='external'||/^https?:\/\//i.test(target))window.open(target,b?.open_in_new_tab?'_blank':'_self','noopener');else void router.push(target)}
 let rotation:ReturnType<typeof setInterval>|undefined
