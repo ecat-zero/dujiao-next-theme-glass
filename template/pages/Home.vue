@@ -408,7 +408,7 @@ onUnmounted(() => {
   font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
 }
 .glass-category.is-active { color: var(--glass-accent-ink); background: var(--glass-accent); border-color: var(--glass-accent); }
-.glass-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.glass-product-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .glass-skeleton-card {
   min-width: 0; padding: 7px; background: var(--glass-surface);
   border: 1px solid var(--glass-border); border-radius: var(--glass-radius-lg);
@@ -430,7 +430,7 @@ onUnmounted(() => {
 @keyframes glass-shimmer { to { background-position-x: -200%; } }
 @media (min-width: 640px) {
   .glass-home { padding-inline: 24px; }
-  .glass-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .glass-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 @media (min-width: 768px) {
   .glass-banner { aspect-ratio: 21 / 9; }
