@@ -245,3 +245,19 @@ body.liquid-tokens .liquid-detail__image {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* Outlined order lookup button in the top navigation */
+.liquid-header .liquid-order-link {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d8dee8 !important;
+  border-radius: 10px;
+  background: #fff !important;
+  color: #263244 !important;
+  box-shadow: 0 1px 3px rgb(25 40 60 / 5%);
+}
+.liquid-header .liquid-order-link:hover {
+  border-color: #aeb9c9 !important;
+  background: #fff !important;
+}
