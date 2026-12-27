@@ -334,3 +334,31 @@ body.liquid-tokens .liquid-catalog {
   .liquid-home .liquid-home-product .liquid-product__media { height: 145px; }
   .liquid-home .liquid-home-product .liquid-product__body { padding: 11px; }
 }
+
+
+/* Match the Classic template's full-width rectangular top navigation. */
+body.liquid-tokens .liquid-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px max(20px, calc((100% - 1180px) / 2));
+  border: 0;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgb(25 40 60 / 4%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (max-width: 680px) {
+  body.liquid-tokens .liquid-header {
+    top: 0;
+    width: 100%;
+    min-height: 56px;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 0;
+  }
+}
