@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-import { useAppStore } from '../../stores/app'
 
-const router=useRouter(), {t}=useI18n(), app=useAppStore()
-const siteCurrency=computed(()=>String(app.config?.currency||'CNY').toUpperCase())
+const router=useRouter()
 const searchText=ref('')
 const banners=ref([
  {title:'发现值得拥有的好物',subtitle:'精选数字商品与优质服务，让每一次选择都简单安心。',image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85',link_value:'/products',link_type:'internal'},
