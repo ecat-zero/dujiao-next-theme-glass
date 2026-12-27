@@ -1,5 +1,6 @@
 <template>
   <div class="glass-layout" :data-theme="theme">
+    <!-- 顶部导航：品牌标识、游客查单、主题切换和菜单入口 -->
     <header class="site-header">
       <a class="brand" href="/" :aria-label="t('nav.home')">
         <span class="brand-mark" aria-hidden="true">
@@ -36,6 +37,7 @@
       </div>
     </header>
 
+    <!-- 侧滑菜单：点击右上角菜单按钮后展开 -->
     <Transition name="drawer">
       <div v-if="drawerOpen" class="drawer-backdrop" @click.self="drawerOpen = false">
         <nav class="side-drawer" :aria-label="t('navbar.more')">
@@ -55,10 +57,12 @@
       </div>
     </Transition>
 
+    <!-- 页面主体：子页面内容通过 slot 注入 -->
     <main class="main-content">
       <slot />
     </main>
 
+    <!-- 页脚：品牌简介、快速链接和版权信息 -->
     <footer class="site-footer">
       <div class="footer-inner">
         <section class="footer-brand">
@@ -87,6 +91,7 @@
       </div>
     </footer>
 
+    <!-- 返回顶部：页面滚动一定距离后显示 -->
     <button
       v-show="showBackToTop"
       class="back-to-top"
