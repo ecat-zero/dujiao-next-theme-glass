@@ -98,4 +98,8 @@ const {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-  .glass-page .glass-panel { border: 1px solid rgb(255 255 255 / 55%); background: rgb(255 255 255 / 58%); box-shadow: 0 12px 36px rgb(15 23 42 / 7%), inset 0 1px 0 rgb(255 255 255 / 65%); backdrop-filter: blur(18px) saturate(145%); }\n  .glass-page :deep(.glass-action) { border: 1px solid rgb(255 255 255 / 60%); color: inherit; background: rgb(255 255 255 / 36%); box-shadow: 0 8px 22px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 65%); backdrop-filter: blur(16px); }\n  :global(.dark) .glass-page .glass-panel { border-color: rgb(255 255 255 / 12%); background: rgb(255 255 255 / 6%); }\n  :global(.dark) .glass-page :deep(.glass-action) { border-color: rgb(255 255 255 / 16%); background: rgb(255 255 255 / 8%); }\n</style>
+  .glass-page .glass-panel { border: 1px solid rgb(255 255 255 / 55%); background: rgb(255 255 255 / 58%); box-shadow: 0 12px 36px rgb(15 23 42 / 7%), inset 0 1px 0 rgb(255 255 255 / 65%); backdrop-filter: blur(18px) saturate(145%); }
+  .glass-page :deep(.glass-action) { border: 1px solid rgb(255 255 255 / 60%); color: inherit; background: rgb(255 255 255 / 36%); box-shadow: 0 8px 22px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 65%); backdrop-filter: blur(16px); }
+  :global(.dark) .glass-page .glass-panel { border-color: rgb(255 255 255 / 12%); background: rgb(255 255 255 / 6%); }
+  :global(.dark) .glass-page :deep(.glass-action) { border-color: rgb(255 255 255 / 16%); background: rgb(255 255 255 / 8%); }
+</style>
