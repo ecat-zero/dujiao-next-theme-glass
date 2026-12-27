@@ -515,6 +515,10 @@ onUnmounted(() => {
   background: rgba(127, 127, 127, 0.045);
 }
 
+.glass-home__catalog :deep(.pcard > div:first-child) {
+  aspect-ratio: 1 / 1;
+}
+
 .glass-home__catalog :deep(.grid.grid-cols-2) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
