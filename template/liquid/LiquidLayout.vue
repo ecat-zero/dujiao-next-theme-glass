@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useFooterConfig } from '../../composables/useFooterConfig'
+import { useAppStore } from '../../stores/app'
+import { getImageUrl } from '../../utils/image'
 import './liquid.css'
 
 interface LiquidMenuItem { label: string; to?: string; href?: string; action?: () => void }
 const props=withDefaults(defineProps<{menuItems?:LiquidMenuItem[]}>(),{menuItems:()=>[]})
-const router=useRouter()
-const {brandSiteName,brandLogo}=useFooterConfig()
-const menuOpen=ref(false)
+const router=useRouter(),app=useAppStore(),menuOpen=ref(false)
+const brandSiteName=computed(()=>String(app.config?.brand?.site_name||'Dujiao-Next'))
+const brandLogo=computed(()=>{const raw=String(app.config?.brand?.site_logo||'').trim();return raw?getImageUrl(raw):''})
 function activate(item:LiquidMenuItem){
  menuOpen.value=false
  if(item.action){item.action();return}
@@ -25,7 +26,7 @@ onUnmounted(()=>document.body.classList.remove('liquid-tokens'))
  <header class="liquid-header">
   <RouterLink to="/" class="liquid-brand" aria-label="Home">
    <img v-if="brandLogo" :src="brandLogo" :alt="brandSiteName">
-   <span v-else class="liquid-brand__mark">{{Array.from(String(brandSiteName||'L'))[0]}}</span>
+   <span v-else class="liquid-brand__mark">{{Array.from(brandSiteName)[0]||'D'}}</span>
    <strong>{{brandSiteName}}</strong>
   </RouterLink>
   <nav class="liquid-header__links" aria-label="Main navigation">
