@@ -1,7 +1,7 @@
 <template>
   <div class="glass-layout" :data-theme="theme">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="棱镜首页">
+      <a class="brand" href="/" :aria-label="t('nav.home')">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40" role="img">
             <path d="M20 3 36 12.5 31 31 20 37 9 31 4 12.5 20 3Z" />
@@ -12,7 +12,7 @@
       </a>
 
       <div class="header-actions">
-        <a class="order-link" href="/order-query">游客查单</a>
+        <a class="order-link" href="/order-query">{{ t('navbar.guestOrders') }}</a>
         <button
           class="icon-button theme-button"
           type="button"
@@ -30,7 +30,7 @@
         <button
           class="icon-button menu-button"
           type="button"
-          aria-label="打开菜单"
+          :aria-label="t('navbar.more')"
           :aria-expanded="drawerOpen"
           @click="drawerOpen = true"
         >
@@ -43,19 +43,19 @@
 
     <Transition name="drawer">
       <div v-if="drawerOpen" class="drawer-backdrop" @click.self="drawerOpen = false">
-        <nav class="side-drawer" aria-label="侧边导航">
+        <nav class="side-drawer" :aria-label="t('navbar.more')">
           <div class="drawer-heading">
-            <span>菜单</span>
-            <button class="icon-button" type="button" aria-label="关闭菜单" @click="drawerOpen = false">
+            <span>{{ t('navbar.more') }}</span>
+            <button class="icon-button" type="button" :aria-label="t('common.cancel')" @click="drawerOpen = false">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 6 12 12M18 6 6 18" />
               </svg>
             </button>
           </div>
-          <a href="/" @click="drawerOpen = false">首页</a>
-          <a href="/products" @click="drawerOpen = false">全部商品</a>
-          <a href="/order-query" @click="drawerOpen = false">订单查询</a>
-          <a href="/about" @click="drawerOpen = false">品牌介绍</a>
+          <a href="/" @click="drawerOpen = false">{{ t('nav.home') }}</a>
+          <a href="/products" @click="drawerOpen = false">{{ t('nav.products') }}</a>
+          <a href="/order-query" @click="drawerOpen = false">{{ t('navbar.guestOrders') }}</a>
+          <a href="/about" @click="drawerOpen = false">{{ t('nav.about') }}</a>
         </nav>
       </div>
     </Transition>
@@ -76,11 +76,11 @@
             </span>
             <span class="brand-name">棱镜</span>
           </a>
-          <p>以简洁设计呈现好物，让每一次发现都清晰而美好。</p>
+          <p>{{ t('footer.description') }}</p>
         </section>
 
         <section class="footer-nav">
-          <h2>快速导航</h2>
+          <h2>{{ t('footer.quickLinks') }}</h2>
           <a href="/">首页</a>
           <a href="/products">全部商品</a>
           <a href="/order-query">订单查询</a>
@@ -88,7 +88,7 @@
         </section>
       </div>
       <div class="footer-bottom">
-        <span>© {{ currentYear }} 棱镜. 保留所有权利。</span>
+        <span>© {{ currentYear }} 棱镜. {{ t('footer.rights') }}.</span>
       </div>
     </footer>
 
@@ -96,8 +96,8 @@
       v-show="showBackToTop"
       class="back-to-top"
       type="button"
-      aria-label="返回顶部"
-      title="返回顶部"
+      :aria-label="t('common.backToTop')"
+      :title="t('common.backToTop')"
       @click="backToTop"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -109,6 +109,9 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const theme = ref<'light' | 'dark'>('light')
 const drawerOpen = ref(false)
