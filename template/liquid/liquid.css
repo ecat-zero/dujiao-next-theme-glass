@@ -209,3 +209,39 @@ body.liquid-tokens .liquid-header{position:sticky;top:12px;z-index:50;width:min(
 @media(max-width:900px){.liquid-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.liquid-detail{grid-template-columns:1fr}.liquid-detail__image{position:relative;top:auto;min-height:320px}.liquid-cart,.liquid-checkout{grid-template-columns:1fr}.liquid-summary{position:relative;top:auto}}
 @media(max-width:600px){.liquid-page{width:calc(100% - 28px);padding:34px 0 58px}.liquid-page-head{display:block}.liquid-search{margin-top:20px}.liquid-search input{min-width:0;flex:1}.liquid-product-grid{gap:10px}.liquid-product__media{height:145px}.liquid-product__body{padding:12px}.liquid-product__body h2{font-size:14px}.liquid-detail__image{min-height:260px}.liquid-cart-list,.liquid-panel,.liquid-summary{padding:17px}.liquid-cart-item{gap:9px;flex-wrap:wrap}.liquid-cart-item img{width:58px;height:58px}.liquid-cart-item__main{min-width:calc(100% - 80px)}.liquid-cart-item input{margin-left:68px}.liquid-footer{display:grid}.liquid-footer nav{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.liquid-product{transition:none}.liquid-product:hover{transform:none}}
+
+
+/* Pure-white storefront surfaces */
+body.liquid-tokens,
+body.liquid-tokens::before,
+body.liquid-tokens #app,
+body.liquid-tokens .liquid-layout,
+body.liquid-tokens .liquid-scope {
+  background: #fff !important;
+}
+body.liquid-tokens::before {
+  background: #fff !important;
+}
+body.liquid-tokens .glass-nav,
+body.liquid-tokens .glass-card,
+body.liquid-tokens .glass-product,
+body.liquid-tokens .glass-announcement,
+body.liquid-tokens .glass-surface,
+body.liquid-tokens .glass-category:not(.is-active),
+body.liquid-tokens .liquid-header,
+body.liquid-tokens .liquid-info,
+body.liquid-tokens .liquid-catalog,
+body.liquid-tokens .liquid-dialog,
+body.liquid-tokens .liquid-menu-popover,
+body.liquid-tokens .liquid-product,
+body.liquid-tokens .liquid-product__media,
+body.liquid-tokens .liquid-cart-list,
+body.liquid-tokens .liquid-panel,
+body.liquid-tokens .liquid-summary,
+body.liquid-tokens .liquid-search,
+body.liquid-tokens .liquid-state,
+body.liquid-tokens .liquid-detail__image {
+  background-color: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
