@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
 import { useFooterConfig } from '../../composables/useFooterConfig'
-import GlassNavbar, { type GlassMenuItem } from '../../components/GlassNavbar.vue'
+import GlassNavbar from '../../components/GlassNavbar.vue'
 import './liquid.css'
 
 const props = withDefaults(defineProps<{
