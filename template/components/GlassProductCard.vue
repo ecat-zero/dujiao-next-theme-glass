@@ -229,6 +229,17 @@ const open = () => {
 }
 .glass-product__action:disabled { opacity: .45; cursor: not-allowed; }
 .glass-product.is-sold-out .glass-product__stock { opacity: .85; }
+/* Compact storefront row on phones, retaining the full card layout on wider screens. */
+@media (max-width: 639px) {
+  .glass-product { min-height: 112px; flex-direction: row; align-items: stretch; gap: 12px; padding: 8px; border-radius: 20px; }
+  .glass-product__cover { width: 88px; min-width: 88px; height: 88px; aspect-ratio: 1; align-self: center; }
+  .glass-product__stock { top: auto; right: auto; bottom: 5px; left: 5px; max-width: calc(100% - 10px); padding: 2px 7px; font-size: 10px; }
+  .glass-product__body { min-width: 0; padding: 7px 4px 5px 0; }
+  .glass-product__title { min-height: 0; padding-right: 2px; font-size: 14px; }
+  .glass-product__footer { align-items: center; padding-top: 8px; }
+  .glass-product__amount { font-size: 17px; color: var(--glass-price, #d34f67); }
+  .glass-product__action { height: 29px; padding-inline: 10px; font-size: 11px; }
+}
 @media (hover: hover) {
   .glass-product:hover {
     transform: translateY(-3px);
