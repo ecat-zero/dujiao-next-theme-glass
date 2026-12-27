@@ -1,50 +1,57 @@
-# Liquid template integration
+# Liquid storefront template
 
-Liquid is an independent customer-facing Vue template. It does not import or render any Classic, Vault, or Atelier page or visual component. It consumes the Dujiao-Next customer API and only relies on the host app's API client, router, Pinia config store, and image URL utility.
+Liquid is the only storefront template retained in this repository's `template/` directory. Its pages, layout, page-level styles, and small utilities are authored independently. It does not import Classic, Vault, Atelier, or the former Glass visual components.
 
-## Data sources
+## Files
 
-The independently authored Liquid Home reads these public storefront resources through the existing API client:
+- `LiquidLayout.vue` — original responsive header, account links, mobile menu, footer, and page shell.
+- `Home.vue` — brand intro, banners, categories, product feed, announcement.
+- `Products.vue` — searchable/filterable product listing and pagination.
+- `ProductDetail.vue` — product details, SKU selection, quantity, add-to-cart.
+- `Cart.vue` — independent local cart.
+- `Checkout.vue` — guest/member checkout and order creation.
+- `Payment.vue` — payment status/redirect.
+- `GuestOrders.vue`, `GuestOrderDetail.vue`, `OrderDetail.vue` — guest/member order lookup.
+- `PersonalCenter.vue`, `auth/*` — account overview, login, registration, password reset.
+- `Blog.vue`, `BlogDetail.vue`, `Notice.vue`, `About.vue`, `Legal.vue` — content routes.
+- `liquid.css`, `liquid-utils.ts` — original design system and presentation helpers.
 
-- `GET /public/config` via the host app config store (`app.loadConfig()`): brand name/logo/description, currency, contact links, and announcement.
-- `GET /public/banners` via `bannerAPI.list({ position: 'home_hero', limit: 5 })`.
-- `GET /public/categories` via `categoryAPI.list()`.
-- `GET /public/products` via `productAPI.list({ page, page_size, category_id? })`.
+## API boundary
 
-The page owns its own localized-field selection, price formatting, promotion display, stock labels, category controls, product rows, and navigation interactions. It does not import upstream view components or template composables.
+Pages call the Dujiao-Next storefront API modules directly:
 
-## Template registry
+- `configAPI.get()` through `useAppStore().loadConfig()` for public site configuration.
+- `bannerAPI.list()`, `categoryAPI.list()`, `productAPI.list()`, `productAPI.detail()` for catalog data.
+- `userOrderAPI`, `guestOrderAPI`, `paymentAPI` for checkout, payment and order retrieval.
+- `userAuthAPI` through the existing user auth store for customer authentication.
+- `postAPI.list()` and `postAPI.detail()` for articles.
 
-In the Dujiao-Next customer frontend `src/templates/registry.ts`, add `liquid` to the `StorefrontTemplate` union and `STOREFRONT_TEMPLATES`, then register the Liquid view glob:
+The API client, auth store, app config store, router and image URL helper are integration infrastructure only. Liquid does not reuse another template's page, layout, composable, component or stylesheet.
 
-```ts
-export type StorefrontTemplate = 'classic' | 'vault' | 'atelier' | 'liquid'
-export const STOREFRONT_TEMPLATES: StorefrontTemplate[] = ['classic', 'vault', 'atelier', 'liquid']
+## Integrating with Dujiao-Next
 
-const liquidViews = import.meta.glob('./liquid/**/*.vue')
-```
+This repository contains theme source, not the Dujiao-Next application/router. To activate Liquid in the application repository, copy this directory to `frontend/user/src/templates/liquid/`, then add `liquid` to the storefront template union/allow-list and template resolver in `frontend/user/src/templates/registry.ts`. Add a `liquidViews = import.meta.glob('./liquid/**/*.vue')` map and resolve Liquid page names before falling back to the Classic loader.
 
-In `templateView(name, classicLoader)`, resolve Liquid before falling back:
+Map the existing route page names to these files:
 
-```ts
-} else if (active === 'liquid') {
-  const loader = liquidViews[`./liquid/${name}.vue`]
-  if (loader) return loader()
-}
-```
+| Route page key | Liquid file |
+| --- | --- |
+| Home | `Home.vue` |
+| Products | `Products.vue` |
+| ProductDetail | `ProductDetail.vue` |
+| Cart | `Cart.vue` |
+| Checkout | `Checkout.vue` |
+| Payment | `Payment.vue` |
+| GuestOrders | `GuestOrders.vue` |
+| GuestOrderDetail | `GuestOrderDetail.vue` |
+| OrderDetail | `OrderDetail.vue` |
+| PersonalCenter | `PersonalCenter.vue` |
+| Blog / BlogDetail | matching files |
+| Notice / About / Legal | matching files |
+| auth/Login, auth/Register, auth/Forgot | matching files |
 
-Copy this repository's `template/liquid/` directory to the upstream `src/templates/liquid/` directory.
+The application shell must render `LiquidLayout.vue` when Liquid is selected. Do not count a route as Liquid-complete if the resolver silently falls back to Classic. Authentication callbacks, recharge pages, reseller console and any future routes not listed above still need dedicated Liquid implementations before claiming complete route coverage.
 
-## App shell
+## Verification
 
-Register `LiquidLayout.vue` using the same async layout-loading mechanism as the other layouts. Render it for `activeTemplate === 'liquid'` around the customer `RouterView`. Pass the host's configured menu item data as `menu-items`; Liquid renders those links using its own header and menu popover.
-
-Do not import `GlassNavbar.vue`, `GlassCard.vue`, `GlassProductCard.vue`, or any Classic/Vault/Atelier visual component into Liquid.
-
-## Styles
-
-`LiquidLayout.vue` imports `liquid.css` directly and toggles `body.liquid-tokens` for the layout lifetime. Do not import Liquid CSS globally. Add `:not(.liquid-tokens)` to any global dialog/control override that would otherwise overwrite Liquid controls.
-
-## Scope and fallback
-
-Only pages present under `src/templates/liquid/` are Liquid-owned. Until a dedicated Liquid page exists for a route, the registry's explicit fallback loader will still render the host's Classic route component. To make the entire customer journey visually independent, implement Liquid-owned pages for product detail, cart, checkout, payment, authenticated/guest order flows, account, blog, and legal pages as needed. These pages should call the public/customer APIs and reuse no existing template views.
+The source files have been committed to the theme repository. A frontend build has not been run from this repository because it does not contain the Dujiao-Next application package, Vite configuration or dependency lockfile. Validate after integration in `frontend/user` with the project's pnpm build/typecheck commands.
