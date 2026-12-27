@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { guestOrderAPI } from '../../api'
 import { useAppStore } from '../../stores/app'
 import { liquidMoney,liquidText } from './liquid-utils'
-const route=useRoute(),app=useAppStore(),email=ref(String(route.query.email||'')),password=ref(String(route.query.password||'')),orderNo=ref(String(route.query.order_no||'')),order=ref<any>(null),loading=ref(false),error=ref('')
+const route=useRoute(),app=useAppStore(),email=ref(String(route.query.email||'')),password=ref(String(route.query.password||'')),orderNo=ref(String(route.params.order_no||route.query.order_no||'')),order=ref<any>(null),loading=ref(false),error=ref('')
 async function lookup(){loading.value=true;error.value='';try{const r=await guestOrderAPI.detail(orderNo.value,{email:email.value,order_password:password.value});order.value=r.data.data||r.data}catch(e){error.value=(e as Error).message;order.value=null}finally{loading.value=false}}
 onMounted(()=>{if(orderNo.value&&email.value&&password.value)lookup()})
 </script>
