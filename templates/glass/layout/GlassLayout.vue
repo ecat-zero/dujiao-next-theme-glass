@@ -1,14 +1,426 @@
 <template>
-  <div class="glass-layout">
-    <slot />
+  <div class="glass-layout" :data-theme="theme">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="棱镜首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <path d="M20 3 36 12.5 31 31 20 37 9 31 4 12.5 20 3Z" />
+            <path d="m20 3 0 34M4 12.5l32 0M9 31l22 0M4 12.5 20 37l16-24.5" />
+          </svg>
+        </span>
+        <span class="brand-name">棱镜</span>
+      </a>
+
+      <div class="header-actions">
+        <a class="order-link" href="/order-query">游客查单</a>
+        <button
+          class="icon-button theme-button"
+          type="button"
+          :aria-label="theme === 'light' ? '切换到深色主题' : '切换到浅色主题'"
+          @click="toggleTheme"
+        >
+          <svg v-if="theme === 'light'" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+        <button
+          class="icon-button menu-button"
+          type="button"
+          aria-label="打开菜单"
+          :aria-expanded="drawerOpen"
+          @click="drawerOpen = true"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <Transition name="drawer">
+      <div v-if="drawerOpen" class="drawer-backdrop" @click.self="drawerOpen = false">
+        <nav class="side-drawer" aria-label="侧边导航">
+          <div class="drawer-heading">
+            <span>菜单</span>
+            <button class="icon-button" type="button" aria-label="关闭菜单" @click="drawerOpen = false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <a href="/" @click="drawerOpen = false">首页</a>
+          <a href="/products" @click="drawerOpen = false">全部商品</a>
+          <a href="/order-query" @click="drawerOpen = false">订单查询</a>
+          <a href="/about" @click="drawerOpen = false">品牌介绍</a>
+        </nav>
+      </div>
+    </Transition>
+
+    <main class="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-brand">
+          <a class="brand footer-logo" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40">
+                <path d="M20 3 36 12.5 31 31 20 37 9 31 4 12.5 20 3Z" />
+                <path d="m20 3 0 34M4 12.5l32 0M9 31l22 0M4 12.5 20 37l16-24.5" />
+              </svg>
+            </span>
+            <span class="brand-name">棱镜</span>
+          </a>
+          <p>以简洁设计呈现好物，让每一次发现都清晰而美好。</p>
+        </section>
+
+        <section class="footer-nav">
+          <h2>快速导航</h2>
+          <a href="/">首页</a>
+          <a href="/products">全部商品</a>
+          <a href="/order-query">订单查询</a>
+          <a href="/about">品牌介绍</a>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <span>© {{ currentYear }} 棱镜. 保留所有权利。</span>
+      </div>
+    </footer>
+
+    <button
+      v-show="showBackToTop"
+      class="back-to-top"
+      type="button"
+      aria-label="返回顶部"
+      title="返回顶部"
+      @click="backToTop"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 14 6-6 6 6M12 8v12" />
+      </svg>
+    </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+
+const theme = ref<'light' | 'dark'>('light')
+const drawerOpen = ref(false)
+const showBackToTop = ref(false)
+const currentYear = new Date().getFullYear()
+
+const toggleTheme = () => {
+  theme.value = theme.value === 'light' ? 'dark' : 'light'
+}
+
+const handleScroll = () => {
+  showBackToTop.value = window.scrollY > 320
+}
+
+const backToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+onMounted(() => {
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
 </script>
 
 <style scoped>
 .glass-layout {
+  --page-bg: #f7f8fa;
+  --surface: rgba(255, 255, 255, 0.88);
+  --text: #17191d;
+  --muted: #737985;
+  --line: #e8eaee;
+  --accent: #17191d;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background: var(--page-bg);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.glass-layout[data-theme='dark'] {
+  --page-bg: #111318;
+  --surface: rgba(28, 31, 38, 0.92);
+  --text: #f3f4f6;
+  --muted: #a0a5b0;
+  --line: #30343d;
+  --accent: #f3f4f6;
+}
+
+.glass-layout,
+.glass-layout * {
+  box-sizing: border-box;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark,
+.brand-mark svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.brand-mark svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.order-link {
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.order-link:hover,
+.footer-nav a:hover {
+  opacity: 0.65;
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--line);
+}
+
+.icon-button svg,
+.back-to-top svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+.site-footer {
+  margin-top: 64px;
+  padding: 48px clamp(20px, 5vw, 72px) 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr);
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.footer-brand p {
+  max-width: 360px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-logo .brand-mark,
+.footer-logo .brand-mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.footer-logo .brand-name {
+  font-size: 18px;
+}
+
+.footer-nav {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.footer-nav h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.footer-nav a {
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 15;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(10, 12, 16, 0.42);
+}
+
+.side-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, 88vw);
+  height: 100%;
+  padding: 24px;
+  color: var(--text);
+  background: var(--page-bg);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+}
+
+.drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.side-drawer > a {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.drawer-enter-active .side-drawer,
+.drawer-leave-active .side-drawer {
+  transition: transform 0.22s ease;
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  opacity: 0;
+}
+
+.drawer-enter-from .side-drawer,
+.drawer-leave-to .side-drawer {
+  transform: translateX(24px);
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    min-height: 64px;
+    padding: 0 16px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .site-footer {
+    margin-top: 40px;
+    padding: 36px 20px 18px;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
 }
 </style>
