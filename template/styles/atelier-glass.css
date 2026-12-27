@@ -1,0 +1,218 @@
+/*
+ * Atelier Liquid Glass atmosphere
+ * Copy/append this file to:
+ * frontend/user/src/templates/atelier/styles/atelier.css
+ *
+ * Deliberately scoped to Atelier only. Do not import into the global
+ * stylesheet as unscoped rules; classic and vault must remain untouched.
+ */
+
+/* Theme tokens bridge */
+.atelier-scope,
+body.atelier-tokens {
+  --glass-page: transparent;
+  --glass-ink: var(--at-ink, var(--glass-ink));
+  --glass-muted: var(--at-ink-3, var(--glass-muted));
+  --glass-accent: var(--at-brand, var(--glass-accent));
+  --glass-blur: 30px;
+  --glass-saturate: 1.9;
+  --glass-brightness: 1.1;
+  --glass-surface: rgb(255 255 255 / 40%);
+  --glass-surface-strong: rgb(255 255 255 / 66%);
+  --glass-surface-inner: rgb(255 255 255 / 18%);
+  --glass-border: rgb(255 255 255 / 64%);
+  --glass-highlight: rgb(255 255 255 / 90%);
+  --glass-rim: rgb(255 255 255 / 80%);
+  --glass-shadow:
+    0 20px 54px rgb(43 56 98 / 11%),
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    inset 0 -1px 0 rgb(255 255 255 / 22%);
+  --glass-shadow-soft:
+    0 12px 34px rgb(43 56 98 / 8%),
+    inset 0 1px 0 rgb(255 255 255 / 76%);
+  --glass-shadow-floating:
+    0 28px 72px rgb(43 56 98 / 16%),
+    0 0 30px rgb(99 102 241 / 8%),
+    inset 0 1px 0 rgb(255 255 255 / 90%);
+}
+
+.dark .atelier-scope,
+.dark body.atelier-tokens,
+body.dark.atelier-tokens,
+body.atelier-tokens.dark {
+  --glass-surface: rgb(12 19 39 / 52%);
+  --glass-surface-strong: rgb(17 27 53 / 78%);
+  --glass-surface-inner: rgb(255 255 255 / 5%);
+  --glass-border: rgb(180 199 255 / 22%);
+  --glass-highlight: rgb(255 255 255 / 36%);
+  --glass-rim: rgb(190 207 255 / 46%);
+  --glass-blur: 34px;
+  --glass-saturate: 2.15;
+  --glass-brightness: 1.16;
+  --glass-shadow:
+    0 24px 68px rgb(0 0 0 / 46%),
+    0 0 34px rgb(79 70 229 / 13%),
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 -1px 0 rgb(0 0 0 / 34%);
+  --glass-shadow-soft:
+    0 14px 42px rgb(0 0 0 / 36%),
+    inset 0 1px 0 rgb(255 255 255 / 19%);
+  --glass-shadow-floating:
+    0 32px 84px rgb(0 0 0 / 54%),
+    0 0 42px rgb(99 102 241 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 28%);
+}
+
+/* Keep the page transparent so the fixed aurora can be seen through glass. */
+.atelier-scope {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  background-image:
+    radial-gradient(rgb(79 70 229 / 7%) .7px, transparent .7px) !important;
+  background-size: 26px 26px !important;
+}
+.atelier-scope::before,
+body.atelier-tokens::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 58% at 8% 0%, rgb(99 102 241 / 19%), transparent 72%),
+    radial-gradient(ellipse 58% 50% at 96% 12%, rgb(14 165 233 / 16%), transparent 72%),
+    radial-gradient(ellipse 64% 55% at 52% 100%, rgb(168 85 247 / 12%), transparent 74%),
+    linear-gradient(145deg, #f8faff 0%, #edf2ff 48%, #f8faff 100%);
+}
+.dark .atelier-scope,
+body.dark.atelier-tokens,
+body.atelier-tokens.dark {
+  background-image:
+    radial-gradient(rgb(255 255 255 / 7%) .7px, transparent .7px) !important;
+}
+.dark .atelier-scope::before,
+.dark body.atelier-tokens::before,
+body.dark.atelier-tokens::before,
+body.atelier-tokens.dark::before {
+  background:
+    radial-gradient(ellipse 76% 60% at 5% 0%, rgb(79 70 229 / 30%), transparent 70%),
+    radial-gradient(ellipse 62% 52% at 100% 12%, rgb(14 165 233 / 23%), transparent 72%),
+    radial-gradient(ellipse 68% 60% at 55% 100%, rgb(124 58 237 / 20%), transparent 72%),
+    linear-gradient(145deg, #070b17 0%, #10182e 48%, #090d1b 100%);
+}
+
+/* Existing aurora remains decorative; strengthen its color dispersion. */
+.atelier-scope .prism-aurora {
+  opacity: .95;
+  background:
+    radial-gradient(ellipse 58% 70% at 16% 0%, rgb(99 102 241 / 20%), transparent 72%),
+    radial-gradient(ellipse 52% 64% at 86% 0%, rgb(56 189 248 / 17%), transparent 72%);
+  filter: blur(14px);
+}
+.dark .atelier-scope .prism-aurora {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 60% 72% at 14% 0%, rgb(99 102 241 / 32%), transparent 72%),
+    radial-gradient(ellipse 56% 66% at 90% 0%, rgb(14 165 233 / 25%), transparent 72%);
+}
+
+/* Remove opaque page fills inherited from the Atelier and theme layers. */
+.atelier-scope .glass-page,
+.atelier-scope .glass-page.glass-motion {
+  color: var(--glass-ink);
+  background: transparent !important;
+}
+
+/* Glass components: translucent surface, not opaque gray paint. */
+.atelier-scope .glass-card,
+.atelier-scope .glass-product,
+.atelier-scope .glass-surface,
+.atelier-scope .prism-card,
+.atelier-scope .prism-dock,
+.atelier-scope .prism-search-hub {
+  background-color: var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter:
+    blur(var(--glass-blur))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness));
+  backdrop-filter:
+    blur(var(--glass-blur))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness));
+}
+
+.atelier-scope .glass-card,
+.atelier-scope .glass-product,
+.atelier-scope .prism-card,
+.atelier-scope .prism-dock {
+  border-color: var(--glass-rim);
+  box-shadow: var(--glass-shadow-soft);
+}
+
+.dark .atelier-scope .glass-card,
+.dark .atelier-scope .glass-product,
+.dark .atelier-scope .prism-card,
+.dark .atelier-scope .prism-dock {
+  border-color: var(--glass-rim);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Inner content must not paint over the backdrop. */
+.atelier-scope .glass-product__body,
+.atelier-scope .glass-card__body,
+.atelier-scope .prism-card__body {
+  background: transparent;
+}
+.atelier-scope .glass-product__cover {
+  background: var(--glass-surface-inner);
+  border-color: var(--glass-border);
+}
+.atelier-scope .glass-category,
+.atelier-scope .prism-search-hub {
+  background-color: var(--glass-surface);
+  border-color: var(--glass-border);
+}
+
+/* Dock is a floating, higher-contrast glass pane. */
+.atelier-scope .prism-dock {
+  background-color: rgb(255 255 255 / 52%);
+  border-color: rgb(255 255 255 / 82%);
+  box-shadow:
+    0 20px 54px rgb(35 48 88 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 92%);
+}
+.dark .atelier-scope .prism-dock {
+  background-color: rgb(12 19 39 / 66%);
+  border-color: rgb(190 207 255 / 28%);
+  box-shadow:
+    0 24px 64px rgb(0 0 0 / 48%),
+    0 0 30px rgb(99 102 241 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 25%);
+}
+
+/*
+ * Avoid adding backdrop-filter to .atelier-scope or an intermediate wrapper:
+ * nested backdrop roots can prevent descendants from sampling the page backdrop.
+ * Keep blur on actual panes only. Use translucent backgrounds for their children.
+ */
+@media (prefers-reduced-transparency: reduce) {
+  .atelier-scope .glass-card,
+  .atelier-scope .glass-product,
+  .atelier-scope .prism-card,
+  .atelier-scope .prism-dock,
+  .atelier-scope .prism-search-hub {
+    background: var(--glass-surface-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 640px) {
+  .atelier-scope .glass-card,
+  .atelier-scope .glass-product,
+  .atelier-scope .prism-dock {
+    --glass-blur: 22px;
+  }
+}
