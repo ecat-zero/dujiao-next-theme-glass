@@ -362,3 +362,41 @@ body.liquid-tokens .liquid-header {
     border-radius: 0;
   }
 }
+
+
+/* Homepage announcement: title, divider, and framed content panel. */
+body.liquid-tokens .liquid-info {
+  display: block;
+  padding: 22px 24px;
+  border: 1px solid #eceff3;
+  border-radius: 14px;
+  background: #fff !important;
+  box-shadow: none;
+}
+.liquid-info__title {
+  margin: 0;
+  color: #202b3a;
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.liquid-info__divider {
+  height: 1px;
+  margin: 14px 0;
+  background: #e5e7eb;
+}
+.liquid-info__content {
+  min-height: 58px;
+  padding: 15px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f8f9fb;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+@media (max-width: 680px) {
+  body.liquid-tokens .liquid-info { padding: 18px 16px; }
+  .liquid-info__content { padding: 13px; }
+}
