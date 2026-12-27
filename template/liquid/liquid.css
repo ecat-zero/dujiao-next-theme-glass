@@ -605,3 +605,10 @@ body.liquid-tokens .liquid-info {
   .liquid-home .liquid-product-stock { font-size:10px; }
   .liquid-home-buy { min-width:88px; min-height:32px; margin-top:9px; padding:0 14px; font-size:12px; }
 }
+
+
+/* Center the purchase action within each horizontal product row. */
+.liquid-home .liquid-home-product .liquid-product__body { align-items:stretch; text-align:left; }
+.liquid-home .liquid-home-product .liquid-product__body h3 { text-align:left; }
+.liquid-home-product__meta { justify-content:flex-start; }
+.liquid-home-buy { align-self:center; margin-left:auto; margin-right:auto; }
