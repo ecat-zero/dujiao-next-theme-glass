@@ -14,18 +14,13 @@
       <div class="header-actions">
         <a class="order-link" href="/order-query">{{ t('navbar.guestOrders') }}</a>
         <button
-          class="icon-button theme-button"
           type="button"
-          :aria-label="theme === 'light' ? '切换到深色主题' : '切换到浅色主题'"
+          class="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          :aria-label="t('resellerConsole.common.toggleTheme')"
           @click="toggleTheme"
         >
-          <svg v-if="theme === 'light'" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
-          </svg>
-          <svg v-else viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-          </svg>
+          <Sun v-if="theme === 'dark'" class="h-4 w-4" />
+          <Moon v-else class="h-4 w-4" />
         </button>
         <button
           class="icon-button menu-button"
@@ -110,6 +105,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { Moon, Sun } from 'lucide-vue-next'
 
 const { t } = useI18n()
 
