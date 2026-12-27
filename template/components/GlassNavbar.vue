@@ -75,9 +75,7 @@ onBeforeUnmount(() => {
           @click="menuOpen = !menuOpen"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="5" cy="12" r="1.7" />
-            <circle cx="12" cy="12" r="1.7" />
-            <circle cx="19" cy="12" r="1.7" />
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </nav>
@@ -149,15 +147,17 @@ onBeforeUnmount(() => {
 .glass-nav__order {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 36px; padding: 0 13px; border-radius: 999px;
-  color: var(--glass-accent-ink, #fff); background: var(--glass-accent, #246bfe);
+  color: var(--glass-ink, #171923); background: var(--glass-surface, rgb(255 255 255 / 58%));
+  border: 1px solid var(--glass-border, rgb(255 255 255 / 78%));
+  box-shadow: var(--glass-shadow-soft, 0 8px 22px rgb(40 55 95 / 8%));
   font-size: 13px; font-weight: 600; text-decoration: none;
 }
 .glass-nav__more {
   display: grid; width: 36px; height: 36px; place-items: center;
   padding: 0; color: inherit; background: transparent;
-  border: 1px solid var(--glass-border, rgb(120 130 150 / 24%)); border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--glass-border, rgb(120 130 150 / 24%)); border-radius: 13px; cursor: pointer;
 }
-.glass-nav__more svg { width: 18px; height: 18px; fill: currentColor; }
+.glass-nav__more svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .glass-nav__menu {
   position: absolute; top: calc(100% + 8px); right: 0;
   display: grid; min-width: 190px; gap: 3px; padding: 7px;
