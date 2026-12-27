@@ -17,7 +17,7 @@ const router = useRouter()
 const { t } = useI18n()
 const appStore = useAppStore()
 const { getLocalizedText } = useLocalized()
-const { brandDescription, contact, brandSiteName } = useFooterConfig()
+const { brandDescription, contact } = useFooterConfig()
 
 const bannerLoading = ref(true)
 const banners = ref<any[]>([])
@@ -64,7 +64,7 @@ const contactItems = computed(() => [
 const contactHref = (key: string, value: string) => {
   const target = String(value || '').trim()
   if (key === 'email') return target.startsWith('mailto:') ? target : `mailto:${target}`
-  if (/^https?:\\/\\//i.test(target)) return target
+  if (target.startsWith('https://') || target.startsWith('http://')) return target
   if (key === 'telegram') return `https://t.me/${target.replace(/^@/, '')}`
   return target
 }
