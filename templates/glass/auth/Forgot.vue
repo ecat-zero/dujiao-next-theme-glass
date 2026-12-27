@@ -74,7 +74,7 @@
               <Button
                 type="button"
                 variant="secondary"
-                class="h-11 whitespace-nowrap"
+                class="glass-auth-button h-11 whitespace-nowrap border border-white/50 bg-white/35 text-foreground shadow-sm backdrop-blur-xl transition-all hover:border-white/70 hover:bg-white/55 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10"
                 @click="handleSendCode"
                 :disabled="sending || countdown > 0"
               >
@@ -101,7 +101,7 @@
             <AlertDescription>{{ error }}</AlertDescription>
           </Alert>
 
-          <Button type="submit" :disabled="userAuthStore.loading" class="h-12 w-full rounded-full bg-foreground font-semibold text-background hover:bg-foreground/85">
+          <Button type="submit" :disabled="userAuthStore.loading" class="glass-auth-button h-12 w-full rounded-full border border-white/50 bg-white/35 font-semibold text-foreground shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/55 hover:shadow-[0_12px_30px_rgba(15,23,42,0.12)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-white/10 dark:text-foreground dark:hover:bg-white/15">
             <RotateCw v-if="!userAuthStore.loading" class="h-4 w-4" />
             {{ userAuthStore.loading ? t('auth.forgot.submitting') : t('auth.forgot.submit') }}
           </Button>
