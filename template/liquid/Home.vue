@@ -49,9 +49,9 @@ onUnmounted(()=>{if(rotation)clearInterval(rotation)})
 <main class="liquid-home">
  <section v-if="currentBanner" class="liquid-hero">
   <img :src="currentBanner.image" alt="" class="liquid-hero__image">
-  <div class="liquid-hero__veil"></div><div class="liquid-hero__content"><span class="liquid-eyebrow">WELCOME</span>
+  <div class="liquid-hero__veil"></div><div class="liquid-hero__content">
    <h1>{{currentBanner.title}}</h1><p>{{currentBanner.subtitle}}</p>
-   <button class="liquid-primary" @click="visitBanner">立即选购</button>
+   <button class="liquid-primary" @click="visitBanner">浏览商品</button>
   </div>
   <div class="liquid-hero__pagination"><button v-for="(_,i) in banners" :key="i" :class="{'is-current':i===bannerIndex}" :aria-label="'Banner '+(i+1)" @click="bannerIndex=i"></button></div>
  </section>
