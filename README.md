@@ -47,7 +47,7 @@ The Home template imports the upstream API/store/composable utilities and the ex
 ## Verified upstream data contracts used by Home
 
 - **Banner:** `bannerAPI.list({ position: 'home_hero', limit: 5 })`; localized `title`/`subtitle`; image fields `image` and `mobile_image`; link fields `link_type`, `link_value`, `open_in_new_tab`.
-- **Announcement:** `appStore.config.announcement`, with `type`, localized `title` and `content`, and `version`. The existing upstream `AnnouncementModal` is reused for the expanded detail.
+- **Announcement:** `appStore.config.announcement`, with `type`, localized `title` and `content`, and `version`. The expanded glass introduction also reads the existing `useFooterConfig()` brand description and `config.contact` (`telegram`, `whatsapp`, `email`, `support_url`) fields; absent contact values stay hidden. The existing upstream `AnnouncementModal` is reused for the expanded detail.
 - **Categories:** `categoryAPI.list()`; category fields `id`, `name`, `icon`, and `parent_id`.
 - **Products:** `productAPI.list({ page, page_size, category_id? })`; card fields `id`, `slug`, `title`, `images`, `price_amount`, `stock_status`, `is_sold_out`, and `category.icon`.
 - **Price and stock:** the existing `useProduct()` helpers provide localized text, currency formatting, promotion/member pricing, and the upstream sold-out rule. The card action navigates to the verified `/products/:slug` detail route; it does not introduce a second purchase flow.
@@ -77,11 +77,12 @@ No banner or announcement data results in the corresponding section being hidden
 
 - Exactly four Home content sections, in order: Banner, announcement, category filter, product grid.
 - Banner reserves a 16:9 mobile / 21:9 desktop aspect ratio and only shows carousel dots when multiple banners exist.
-- Announcement bar is 42px high and opens the upstream announcement dialog.
-- Category chips are 36px high and horizontally scroll without a visible scrollbar.
-- Product grid uses 2 / 3 / 4 columns at mobile / tablet / desktop widths, with fixed 4:3 covers and two-line titles.
+- Announcement is a centered glass introduction panel with the configured brand description, available Telegram / WhatsApp / email / support links, and a button that opens the upstream announcement dialog.
+- Category chips are translucent, horizontally scrollable capsules; the selected category uses a system-blue glass treatment.
+- Product cards become compact horizontal rows on phones (square icon, title, price, stock badge) and retain the multi-column card grid on wider screens.
 - Light/dark appearance follows the root `.dark` class.
-- Surface color, border, highlight, radius, shadow, and blur are sourced from `glass-tokens.css`; unsupported `backdrop-filter` falls back to an opaque surface.
+- Surface color, border, highlight, radius, shadow, and blur are sourced from `glass-tokens.css` and Atelier-scoped overrides; the mobile guest-order link is forced visible beside the existing hamburger menu, preserving the upstream mobile drawer and blog/about navigation.
+- The target Atelier layout already owns the brand, guest-order route, primary navigation, and mobile drawer; apply `atelier-glass.css` to style those existing controls rather than replacing the navigation state.
 - Atelier ambient light and dock overrides live in `atelier-glass.css` and are scoped to `.atelier-scope` / `body.atelier-tokens`; do not import those overrides globally.
 - Autoplay and decorative transitions respect `prefers-reduced-motion`.
 - Product detail uses the shared GlassCard and tokenized surfaces, a fixed 4:3 gallery, 36px SKU/quantity controls, disabled unavailable SKUs, and readable Light/Dark rich-text styling with a non-backdrop-filter fallback.
