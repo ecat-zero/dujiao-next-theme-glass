@@ -4,8 +4,10 @@ import { useFooterConfig } from '../../composables/useFooterConfig'
 import GlassNavbar from '../../components/GlassNavbar.vue'
 import './liquid.css'
 
+interface LiquidMenuItem { label: string; to?: string; href?: string; action?: () => void }
+
 const props = withDefaults(defineProps<{
-  menuItems?: GlassMenuItem[]
+  menuItems?: LiquidMenuItem[]
 }>(), {
   menuItems: () => [],
 })
