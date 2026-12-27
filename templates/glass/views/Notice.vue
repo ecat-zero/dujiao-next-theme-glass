@@ -64,3 +64,17 @@ const {
   getLocalizedText, formatDate, changePage,
 } = usePostList('notice', { title: () => t('nav.notice'), canonicalPath: '/notice' })
 </script>
+
+
+<style scoped>
+.glass-page .glass-panel {
+  border: 1px solid rgb(255 255 255 / 55%);
+  background: rgb(255 255 255 / 58%);
+  box-shadow: 0 12px 36px rgb(15 23 42 / 7%), inset 0 1px 0 rgb(255 255 255 / 65%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+:global(.dark) .glass-page .glass-panel {
+  border-color: rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 6%);
+}
+</style>
