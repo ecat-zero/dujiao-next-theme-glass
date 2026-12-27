@@ -16,7 +16,6 @@ const categories=ref([
 ])
 const activeCategory=ref<number|null>(null)
 const announcement=ref({title:'商城公告',content:'欢迎来到我们的数字商品商城！当前首页展示为模拟数据，商品、价格及库存仅用于页面预览，不代表真实在售状态。'})
-const announcementOpen=ref(false)
 const failedImages=ref<Record<string,boolean>>({})
 const products=ref([
  {id:101,category_id:2,title:'影音会员月卡',subtitle:'畅享高清影视内容',price_amount:25,promotion_price_amount:18,stock_status:'in_stock',image:'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80',tag:'限时优惠'},
@@ -56,9 +55,9 @@ onUnmounted(()=>{if(rotation)clearInterval(rotation)})
   <div class="liquid-hero__pagination"><button v-for="(_,i) in banners" :key="i" :class="{'is-current':i===bannerIndex}" :aria-label="'Banner '+(i+1)" @click="bannerIndex=i"></button></div>
  </section>
  <section class="liquid-info">
-  <div class="liquid-info__copy"><span class="liquid-eyebrow">STORE ANNOUNCEMENT</span><p>{{announcementText}}</p>
-   <div class="liquid-info__notice"><strong>{{announcement.title}}</strong><button @click="announcementOpen=true">查看公告 ↗</button></div>
-  </div>
+  <h2 class="liquid-info__title">{{announcement.title}}</h2>
+  <div class="liquid-info__divider"></div>
+  <div class="liquid-info__content">{{announcementText}}</div>
  </section>
  <section class="liquid-catalog">
   <header class="liquid-catalog__heading"><div><span class="liquid-eyebrow">THE COLLECTION</span><h2>精选商品</h2></div><span class="liquid-count">{{filteredProducts.length}} 件商品</span></header>
@@ -73,6 +72,5 @@ onUnmounted(()=>{if(rotation)clearInterval(rotation)})
   <div v-else class="liquid-empty"><span>⌕</span><p>没有找到相关商品，试试其他关键词。</p></div>
  </section>
  <footer class="liquid-footnote"><span>LIQUID GLASS STOREFRONT</span><span>MOCK DATA PREVIEW</span></footer>
- <div v-if="announcementOpen" class="liquid-dialog-backdrop" @click.self="announcementOpen=false"><section class="liquid-dialog" role="dialog" aria-modal="true"><button class="liquid-dialog__close" @click="announcementOpen=false">×</button><span class="liquid-eyebrow">STORE NOTICE</span><h2>{{announcement.title}}</h2><div class="liquid-dialog__body"><p>{{announcement.content}}</p></div></section></div>
 </main>
 </template>
