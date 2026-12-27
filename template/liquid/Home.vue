@@ -4,8 +4,9 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { bannerAPI, categoryAPI, productAPI } from '../../api'
 import { useAppStore } from '../../stores/app'
-import { type HomeAnnouncement } from '../../composables/useAnnouncement'
 import { getFirstImageUrl, getImageUrl } from '../../utils/image'
+
+interface LiquidAnnouncement { title?: any; content?: any; type?: string; version?: string }
 
 const router=useRouter(), {t}=useI18n(), app=useAppStore()
 const siteCurrency=computed(()=>String(app.config?.currency||'CNY').toUpperCase())
@@ -33,7 +34,7 @@ const brandDescription=computed(()=>getLocalizedText(app.config?.brand?.site_des
 const contact=computed(()=>app.config?.contact||{})
 const banners=ref<any[]>([]), bannerIndex=ref(0), categories=ref<any[]>([])
 const activeCategory=ref<number|null>(null), products=ref<any[]>([]), loading=ref(true)
-const announcement=ref<HomeAnnouncement|null>(null), announcementOpen=ref(false)
+const announcement=ref<LiquidAnnouncement|null>(null), announcementOpen=ref(false)
 const failedImages=ref<Record<string,boolean>>({})
 const currentBanner=computed(()=>banners.value[bannerIndex.value]??null)
 const announcementText=computed(()=>String(getLocalizedText(announcement.value?.content)||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim())
@@ -57,7 +58,7 @@ function visitProduct(p:any){const slug=String(p?.slug||'').trim();if(slug)void 
 function visitBanner(){const b=currentBanner.value,target=String(b?.link_value||'').trim();if(!target||b?.link_type==='none')return;if(b?.link_type==='external'||/^https?:\/\//i.test(target))window.open(target,b?.open_in_new_tab?'_blank':'_self','noopener');else void router.push(target)}
 let rotation:ReturnType<typeof setInterval>|undefined
 onMounted(async()=>{
- await app.loadConfig();announcement.value=(app.config?.announcement as HomeAnnouncement|undefined)||null
+ await app.loadConfig();announcement.value=(app.config?.announcement as LiquidAnnouncement|undefined)||null
  const [b,c]=await Promise.allSettled([bannerAPI.list({position:'home_hero',limit:5}),categoryAPI.list()])
  if(b.status==='fulfilled')banners.value=b.value.data.data||[]
  if(c.status==='fulfilled')categories.value=c.value.data.data||[]
