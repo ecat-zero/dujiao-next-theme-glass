@@ -41,6 +41,7 @@
     <Transition name="drawer">
       <div v-if="drawerOpen" class="drawer-backdrop" @click.self="drawerOpen = false">
         <nav class="side-drawer" :aria-label="t('navbar.more')">
+          <!-- 菜单标题 -->
           <div class="drawer-heading">
             <span>{{ t('navbar.more') }}</span>
             <button class="icon-button" type="button" :aria-label="t('common.cancel')" @click="drawerOpen = false">
@@ -49,10 +50,28 @@
               </svg>
             </button>
           </div>
-          <a href="/" @click="drawerOpen = false">{{ t('nav.home') }}</a>
-          <a href="/products" @click="drawerOpen = false">{{ t('nav.products') }}</a>
-          <a href="/order-query" @click="drawerOpen = false">{{ t('navbar.guestOrders') }}</a>
-          <a href="/about" @click="drawerOpen = false">{{ t('nav.about') }}</a>
+
+          <!-- 游客查单入口 -->
+          <a class="drawer-link" href="/guest/orders" @click="drawerOpen = false">
+            <ClipboardList class="drawer-link-icon" />
+            {{ t('navbar.guestOrders') }}
+          </a>
+
+          <!-- 语言选择区域 -->
+          <div class="drawer-language">
+            <div class="language-heading">{{ t('navbar.selectLanguage') }}</div>
+            <button
+              v-for="lang in languages"
+              :key="lang.code"
+              class="language-option"
+              type="button"
+              :class="{ 'is-active': appStore.locale === lang.code }"
+              @click="changeLanguage(lang.code)"
+            >
+              <span>{{ lang.name }}</span>
+              <span v-if="appStore.locale === lang.code" class="language-check" aria-hidden="true"></span>
+            </button>
+          </div>
         </nav>
       </div>
     </Transition>
@@ -110,9 +129,22 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Moon, Sun } from 'lucide-vue-next'
+import { Moon, Sun, ClipboardList } from 'lucide-vue-next'
+import { useAppStore } from '@/stores/app'
 
 const { t } = useI18n()
+const appStore = useAppStore()
+
+const languages = [
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'zh-TW', name: '繁體中文' },
+  { code: 'en-US', name: 'English' },
+]
+
+const changeLanguage = (langCode: string) => {
+  appStore.setLocale(langCode)
+  drawerOpen.value = false
+}
 
 const theme = ref<'light' | 'dark'>('light')
 const drawerOpen = ref(false)
@@ -372,6 +404,74 @@ onUnmounted(() => {
   margin-bottom: 24px;
   font-size: 18px;
   font-weight: 700;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.drawer-link:hover {
+  background: var(--line);
+}
+
+.drawer-link-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  opacity: 0.65;
+}
+
+.drawer-language {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.language-heading {
+  padding: 0 10px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-option:hover {
+  color: var(--text);
+  background: var(--line);
+}
+
+.language-option.is-active {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.language-check {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .side-drawer > a {
