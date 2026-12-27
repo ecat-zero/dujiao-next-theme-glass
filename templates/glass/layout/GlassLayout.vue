@@ -8,7 +8,7 @@
             <path d="m20 3 0 34M4 12.5l32 0M9 31l22 0M4 12.5 20 37l16-24.5" />
           </svg>
         </span>
-        <span class="brand-name">棱镜</span>
+        <span class="brand-name">{{ t('common.siteName') }}</span>
       </a>
 
       <div class="header-actions">
@@ -74,7 +74,7 @@
                 <path d="m20 3 0 34M4 12.5l32 0M9 31l22 0M4 12.5 20 37l16-24.5" />
               </svg>
             </span>
-            <span class="brand-name">棱镜</span>
+            <span class="brand-name">{{ t('common.siteName') }}</span>
           </a>
           <p>{{ t('footer.description') }}</p>
         </section>
@@ -88,7 +88,7 @@
         </section>
       </div>
       <div class="footer-bottom">
-        <span>© {{ currentYear }} 棱镜. {{ t('footer.rights') }}.</span>
+        <span>© {{ currentYear }} {{ t('common.siteName') }}. {{ t('footer.rights') }}.</span>
       </div>
     </footer>
 
