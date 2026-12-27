@@ -4,15 +4,15 @@
   --glass-ink: #171923;
   --glass-muted: #697386;
 
-  --glass-surface: rgb(255 255 255 / 42%);
-  --glass-surface-strong: rgb(255 255 255 / 68%);
+  --glass-surface: rgb(255 255 255 / 62%);
+  --glass-surface-strong: rgb(255 255 255 / 76%);
   --glass-surface-inner: rgb(255 255 255 / 22%);
   --glass-border: rgb(255 255 255 / 62%);
   --glass-highlight: rgb(255 255 255 / 90%);
   --glass-rim: rgb(255 255 255 / 78%);
 
-  --glass-blur: 28px;
-  --glass-saturate: 1.8;
+  --glass-blur: 22px;
+  --glass-saturate: 1.65;
   --glass-brightness: 1.08;
 
   --glass-shadow:
@@ -33,7 +33,7 @@
   --glass-radius-md: 18px;
   --glass-radius-lg: 24px;
   --glass-radius-xl: 28px;
-  --glass-accent: #4f46e5;
+  --glass-accent: #0a84ff;
   --glass-accent-ink: #fff;
 
   --glass-banner-shade: linear-gradient(90deg, rgb(0 0 0 / 58%), rgb(0 0 0 / 8%) 78%);
@@ -79,7 +79,7 @@
     inset 0 1px 0 rgb(255 255 255 / 24%),
     inset 0 -1px 0 rgb(0 0 0 / 38%);
 
-  --glass-accent: #818cf8;
+  --glass-accent: #72b7ff;
   --glass-accent-ink: #080b19;
   --glass-banner-shade: linear-gradient(90deg, rgb(0 0 0 / 72%), rgb(0 0 0 / 18%) 78%);
   --glass-banner-ink: #fff;
