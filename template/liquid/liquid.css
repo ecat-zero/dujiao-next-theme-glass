@@ -539,3 +539,69 @@ body.liquid-tokens .liquid-info {
   .liquid-home .liquid-product-stock { font-size:10px; }
   .liquid-home-buy { min-height:36px; margin-top:10px; font-size:12px; }
 }
+
+
+/* Homepage product list mode: thumbnail on the left, details and action on the right. */
+.liquid-home .liquid-product-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+}
+.liquid-home .liquid-home-product {
+  display:grid;
+  grid-template-columns:132px minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  min-height:132px;
+  border:1px solid #eceff3;
+  border-radius:14px;
+}
+.liquid-home .liquid-home-product .liquid-product__media {
+  width:132px;
+  height:100%;
+  min-height:132px;
+  aspect-ratio:auto;
+  border-radius:0;
+}
+.liquid-home .liquid-home-product .liquid-product__body {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:14px 18px;
+}
+.liquid-home .liquid-home-product .liquid-product__body h3 {
+  min-height:0;
+  margin:0 0 14px;
+  font-size:16px;
+  line-height:1.4;
+  display:block;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.liquid-home-product__meta {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:18px;
+}
+.liquid-home-buy {
+  width:auto;
+  min-width:104px;
+  min-height:36px;
+  margin:12px 0 0;
+  padding:0 18px;
+  align-self:flex-start;
+}
+@media (max-width:760px) {
+  .liquid-home .liquid-product-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .liquid-home .liquid-home-product { grid-template-columns:104px minmax(0,1fr); min-height:112px; }
+  .liquid-home .liquid-home-product .liquid-product__media { width:104px; min-height:112px; height:100%; }
+  .liquid-home .liquid-home-product .liquid-product__body { padding:10px 12px; }
+  .liquid-home .liquid-home-product .liquid-product__body h3 { margin-bottom:9px; font-size:14px; }
+  .liquid-home-product__meta { gap:10px; }
+  .liquid-home .liquid-home-product .liquid-product__price strong { font-size:16px; }
+  .liquid-home .liquid-product-stock { font-size:10px; }
+  .liquid-home-buy { min-width:88px; min-height:32px; margin-top:9px; padding:0 14px; font-size:12px; }
+}
