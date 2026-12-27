@@ -81,10 +81,10 @@
 
         <section class="footer-nav">
           <h2>{{ t('footer.quickLinks') }}</h2>
-          <a href="/">首页</a>
-          <a href="/products">全部商品</a>
-          <a href="/order-query">订单查询</a>
-          <a href="/about">品牌介绍</a>
+          <a href="/">{{ t('nav.home') }}</a>
+          <a href="/products">{{ t('nav.products') }}</a>
+          <a href="/order-query">{{ t('navbar.guestOrders') }}</a>
+          <a href="/about">{{ t('nav.about') }}</a>
         </section>
       </div>
       <div class="footer-bottom">
