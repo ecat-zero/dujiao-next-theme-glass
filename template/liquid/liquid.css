@@ -517,3 +517,25 @@ body.liquid-tokens .liquid-info {
   .liquid-type-filters { gap: 6px; padding-top: 10px; }
   .liquid-type-filters button { min-height: 54px; padding: 0 18px; border-radius: 20px; font-size: 18px; }
 }
+
+
+/* Homepage product cards: image, title, price, stock, and purchase action. */
+.liquid-home .liquid-home-product { display:flex; flex-direction:column; }
+.liquid-home .liquid-home-product .liquid-product__media { width:100%; height:auto; aspect-ratio: 1 / 1; flex:0 0 auto; }
+.liquid-home .liquid-home-product .liquid-product__body { display:flex; flex:1; flex-direction:column; gap:0; padding:14px; }
+.liquid-home .liquid-home-product .liquid-product__body h3 { min-height:2.8em; margin:0 0 10px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.4; }
+.liquid-home-product__meta { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; }
+.liquid-home .liquid-home-product .liquid-product__price { min-width:0; flex-wrap:wrap; gap:5px; }
+.liquid-home .liquid-home-product .liquid-product__price strong { font-size:18px; color:#e34f62; }
+.liquid-home .liquid-product-stock { flex:0 0 auto; margin:0; color:#24966e; font-size:11px; white-space:nowrap; }
+.liquid-home .liquid-product-stock.is-sold-out { color:#9299a4; }
+.liquid-home-buy { width:100%; min-height:40px; margin-top:12px; border:0; border-radius:10px; background:#17191f; color:#fff; font-size:13px; font-weight:700; cursor:pointer; }
+.liquid-home-buy:hover { background:#343841; }
+@media (max-width:760px) {
+  .liquid-home .liquid-home-product .liquid-product__media { height:auto; aspect-ratio:1 / 1; }
+  .liquid-home .liquid-home-product .liquid-product__body { padding:10px; }
+  .liquid-home .liquid-home-product .liquid-product__body h3 { font-size:13px; min-height:2.8em; }
+  .liquid-home .liquid-home-product .liquid-product__price strong { font-size:16px; }
+  .liquid-home .liquid-product-stock { font-size:10px; }
+  .liquid-home-buy { min-height:36px; margin-top:10px; font-size:12px; }
+}
